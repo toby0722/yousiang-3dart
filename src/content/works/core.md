@@ -1,8 +1,9 @@
 ---
 title: { zh: Core, en: Core }
 subtitle: { zh: 畢業專題 3D 動畫, en: Graduation film, 3D animation }
-category: animation
-year: 2022–2024
+category: main
+year: "2024"
+featured: true
 software: [Blender, Eevee, Substance Painter, After Effects, Clip Studio]
 role: { zh: 分鏡、畫面編排、角色動態、2D 手繪特效、合成、技術測試, en: "Storyboard, shot design, character animation, 2D hand-drawn FX, compositing, technical tests" }
 credits: { zh: 畢業專題（2022.10 – 2024.05）, en: Graduation project (Oct 2022 – May 2024) }
@@ -23,10 +24,9 @@ description:
     In the technical tests we used Eevee's node system to split the lit RGB channels into key, fill and rim light, so each object's tone and highlight area could be controlled independently. Combined with hand-painted textures, this became the toon-rendered, hand-drawn look of the film.
 
     For effects, we drew 2D FX in Clip Studio; some were imported into Blender as 3D materials and rendered in-scene, which removed the need for camera tracking in compositing. The rest were composited in After Effects.
-video: { provider: youtube, id: phcQN-gNn7A }
 cover: ../../assets/works/core/01.webp
 gallery:
   - ../../assets/works/core/01.webp
   - ../../assets/works/core/02.webp
-order: 2
+order: 1
 ---

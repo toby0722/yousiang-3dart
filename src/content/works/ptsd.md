@@ -1,8 +1,9 @@
 ---
 title: { zh: PTSD, en: PTSD }
 subtitle: { zh: 虛擬製片實習專案, en: Virtual production internship project }
-category: virtual-production
+category: main
 year: "2024"
+featured: true
 software: [Unreal Engine 5, Touch Designer, After Effects, Quixel Bridge, Gaea]
 role: { zh: 導演、分鏡、場景構圖、燈光設計、合成、後製, en: "Director, storyboard, scene composition, lighting design, compositing, post-production" }
 credits: { zh: 夢想動畫 實習專案, en: Internship project at Dream Animation }
@@ -15,7 +16,6 @@ description:
     During my internship at Dream Animation, our team built the 3D scenes and lighting in Unreal Engine 5 and shot them on a virtual production stage using VJ and VP techniques.
 
     On this project I was the director, responsible for storyboards, scene composition and lighting design, working closely with the actor, camera operator and lighting crew on set.
-video: { provider: youtube, id: g8InI7LAxXk }
 cover: ../../assets/works/ptsd/01.webp
 gallery:
   - ../../assets/works/ptsd/01.webp
@@ -24,5 +24,5 @@ gallery:
   - ../../assets/works/ptsd/04.webp
   - ../../assets/works/ptsd/05.webp
   - ../../assets/works/ptsd/06.webp
-order: 1
+order: 2
 ---

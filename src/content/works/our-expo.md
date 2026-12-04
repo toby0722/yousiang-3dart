@@ -15,7 +15,6 @@ description:
     A freelance project for the architecture studio "Crowd Built" and their "Our Expo" initiative, for which I made the event's identity animation.
 
     After discussing with the client, I was fully responsible for the style design and storyboard. I imported the game scenes into Cinema 4D for lighting and rendering, then composited and edited the final film.
-video: { provider: youtube, id: bqsUcoYZHMI }
 cover: ../../assets/works/our-expo/01.webp
 gallery:
   - ../../assets/works/our-expo/01.webp
@@ -23,5 +22,5 @@ gallery:
   - ../../assets/works/our-expo/03.webp
   - ../../assets/works/our-expo/04.webp
   - ../../assets/works/our-expo/05.webp
-order: 4
+order: 100
 ---
