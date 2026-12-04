@@ -66,6 +66,8 @@ export const works = [
 
   // ── 原 MG 和剪輯（2025 → 商業作品，其餘 → 個人作品）──
   { slug: 'sunset-town', file: 'MG和剪輯相關/2025/夕陽小鎮_Final_0502.mp4', category: 'commercial', year: '2025', title: t('夕陽小鎮', 'Sunset Town') },
+  // 只有 Instagram 連結，還沒有原始影片檔與封面（補封面：放到 src/assets/works/kakubin-oishii-festival/cover.webp 並在 .md 加 cover）
+  { slug: 'kakubin-oishii-festival', file: null, category: 'commercial', year: '2026', order: 8, title: t('角瓶美味祭'), tags: ['Kakubin'], cover: false },
   { slug: 'moon-festival', file: 'MG和剪輯相關/2025/角瓶月見祭_Final_v.3(更換成糰子).mp4', category: 'commercial', year: '2025', title: t('角瓶月見祭', 'Moon Viewing Festival') },
   { slug: 'kickoff-waku', file: 'MG和剪輯相關/2025/0719_聯名餐點Kic-off_story_WAKU_Final.mp4', category: 'commercial', year: '2025', title: t('聯名餐點 Kick-off Story WAKU'), tags: ['聯名餐點'] },
   { slug: 'kickoff-cafe-well', file: 'MG和剪輯相關/2025/0719_聯名餐點Kic-off_story_咖啡井_Final.mp4', category: 'commercial', year: '2025', title: t('聯名餐點 Kick-off Story 咖啡井', 'Collab Meal Kick-off Story, Coffee Well'), tags: ['聯名餐點'] },
