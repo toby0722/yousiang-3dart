@@ -31,3 +31,6 @@ raw-assets/
 *.mp4
 *.mov
 Thumbs.db
+
+# Claude Code worktrees
+.claude/worktrees/
