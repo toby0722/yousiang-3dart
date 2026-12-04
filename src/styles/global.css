@@ -932,7 +932,45 @@ button {
   transform: none;
 }
 
+/* 首頁第一屏：載入後依序浮出 */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-inner > *,
+.scroll-cue > * {
+  animation: rise-in 1.1s var(--ease) both;
+}
+.hero-inner > :nth-child(1) { animation-delay: 0.15s; }
+.hero-inner > :nth-child(2) { animation-delay: 0.4s; }
+.hero-inner > :nth-child(3) { animation-delay: 0.6s; }
+.scroll-cue > * { animation-delay: 1s; }
+/* 作品卡：同一列依序出現，圖片由略大縮回 */
+.js .grid > .card.reveal:nth-child(3n + 2) { transition-delay: 0.12s; }
+.js .grid > .card.reveal:nth-child(3n + 3) { transition-delay: 0.24s; }
+.js .after-hero .card-media img {
+  scale: 1.12;
+  transition: scale 1.6s var(--ease), transform 0.7s var(--ease);
+}
+.js .after-hero .card.in .card-media img {
+  scale: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .hero-inner > *,
+  .scroll-cue > * {
+    animation: none;
+  }
+  .js .after-hero .card-media img {
+    scale: 1;
+    transition: none;
+  }
   html {
     scroll-behavior: auto;
   }

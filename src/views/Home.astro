@@ -59,7 +59,7 @@ const featured = (await getWorks()).filter((w) => w.data.featured).slice(0, 6);
   <section class="section container" id="works" style="padding-top:0">
     <div class="section-head">
       <h2 class="h-section reveal">{t.home.works}</h2>
-      <a class="text-link" href={localePath(lang, '/works/')}>{t.home.allWorks}</a>
+      <a class="text-link reveal" href={localePath(lang, '/works/')}>{t.home.allWorks}</a>
     </div>
     <div class="grid">
       {featured.map((w) => <WorkCard work={w} lang={lang} />)}
