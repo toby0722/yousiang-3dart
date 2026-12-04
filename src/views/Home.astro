@@ -17,7 +17,7 @@ const { lang } = Astro.props;
 const t = ui[lang];
 // 首頁背景輪播的片段（由 scripts/make-hero-clips.mjs 產生在 public/hero/）；要增減請同步改那支腳本的 CLIPS
 const HERO_CLIPS = 6;
-const heroBase = `${import.meta.env.BASE_URL}hero/`;
+const heroBase = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/hero/`;
 const featured = (await getWorks()).filter((w) => w.data.featured).slice(0, 6);
 ---
 

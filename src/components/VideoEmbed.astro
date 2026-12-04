@@ -14,7 +14,7 @@ interface Props {
 }
 const { provider, id, title, playLabel, poster, aspect = '16 / 9', ratio = 16 / 9 } = Astro.props;
 
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
 const localSrc = `${base}videos/${id}`;
 const embed =
   provider === 'youtube'
