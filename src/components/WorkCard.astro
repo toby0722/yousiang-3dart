@@ -14,6 +14,7 @@ const { data } = work;
 const t = ui[lang];
 const href = localePath(lang, `/works/${work.id}/`);
 const video = getVideos(work)[0];
+const awardEvents = [...new Set(data.awards.map((a) => a.event[lang]))];
 const ytThumb = video?.provider === 'youtube' ? `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg` : '';
 ---
 
@@ -55,6 +56,20 @@ const ytThumb = video?.provider === 'youtube' ? `https://i.ytimg.com/vi/${video.
     <h3 class="card-title">{data.title[lang]}</h3>
     <span class="card-meta">{data.year}</span>
   </div>
+  {
+    data.awards.length > 0 && (
+      <div class="card-awards">
+        <p class="card-awards-head">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z" />
+            <path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3" />
+          </svg>
+          {t.home.awardsCount(data.awards.length)}
+        </p>
+        <p class="card-awards-list">{awardEvents.join(' · ')}</p>
+      </div>
+    )
+  }
   {
     data.tags.length > 0 && (
       <p class="card-tags">{data.tags.map((x) => `#${x}`).join(' ')}</p>
