@@ -13,6 +13,7 @@
     "make:form": "node scripts/make-form.mjs",
     "import:form": "node scripts/import-form.mjs",
     "sort:works": "node scripts/sort-works.mjs",
+    "export:assets": "node scripts/export-assets.mjs",
     "astro": "astro"
   },
   "dependencies": {

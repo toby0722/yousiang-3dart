@@ -2,7 +2,8 @@
 //   ・YouTube 網址 → src/data/youtube-ids.json
 //   ・其他欄位     → src/content/works/<代號>.md 的 frontmatter（正文不會動）
 // 規則：儲存格空白 = 不變更；有填就覆蓋。
-// 用法：node scripts/import-form.mjs "<表單.xlsx>" [--dry]
+// 用法：npm run import:form [-- --dry]   （預設讀 G:/我的雲端硬碟/15.作品集網站/網站作品表單.xlsx）
+// 也可指定： node scripts/import-form.mjs "<表單.xlsx>" [--dry]
 import ExcelJS from 'exceljs';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -10,13 +11,10 @@ import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
 import { CATEGORY_LABEL, COLS, SHOWREEL_LABEL, youtubeIdFromUrl } from './form-columns.mjs';
 import { showreels, works } from './works-manifest.mjs';
+import { FORM_PATH } from './paths.mjs';
 
-const file = process.argv[2];
+const file = process.argv.slice(2).find((a) => !a.startsWith('--')) ?? FORM_PATH;
 const DRY = process.argv.includes('--dry');
-if (!file) {
-  console.error('用法: node scripts/import-form.mjs "<表單.xlsx>" [--dry]');
-  process.exit(1);
-}
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const IDS_FILE = join(ROOT, 'src/data/youtube-ids.json');
 const ids = JSON.parse(readFileSync(IDS_FILE, 'utf8'));

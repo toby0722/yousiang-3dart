@@ -57,6 +57,8 @@ export const works = [
   { slug: 'led-stage', file: '3D 個人作品/2024/LED棚車車.mp4', category: 'personal', year: '2024', title: t('LED 棚車車', 'LED Stage Car') },
   { slug: 'hero-of-island', file: '3D 個人作品/2024/【夢想之都】RPG 地圖《島國勇者 Hero of Island 》.mp4', category: 'personal', year: '2020', title: t('島國勇者 Hero of Island', 'Hero of Island'), tags: ['夢想之都', 'Minecraft'] },
 
+  // 只有圖片（建模作品）：image = 原始圖片，網站封面已放在 src/assets/works/buster-sword/
+  { slug: 'buster-sword', file: null, image: '3D 個人作品/2024/破壞劍/01.png', category: 'personal', year: '2024', order: 1, title: t('3D 建模｜破壞劍', '3D Modeling｜Buster Sword'), cover: false },
   { slug: 'toaster', file: '3D 個人作品/2022/I AM A TOASTER.mp4', category: 'personal', year: '2022', title: t('I AM A TOASTER') },
   { slug: 'ramen', file: '3D 個人作品/2022/Ramen.mp4', category: 'personal', year: '2022', title: t('Ramen') },
 
