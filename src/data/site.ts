@@ -86,11 +86,9 @@ export const about = {
     'After Effects',
     'Unreal Engine 5',
     'Substance Painter',
-    'ZBrush',
     'Cinema 4D',
     'Premiere Pro',
     'DaVinci Resolve',
     'Clip Studio',
-    'Gaea',
   ],
 };
