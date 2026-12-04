@@ -564,7 +564,7 @@ button {
   cursor: pointer;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  font-size: 0.95rem;
+  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
   font-weight: 400;
   color: var(--muted);
   border-bottom: 1px solid transparent;
@@ -895,8 +895,21 @@ button {
 .filters-tags {
   margin-top: -10px;
 }
+.filters-tags {
+  gap: 8px 30px;
+}
 .filters-tags button {
-  font-size: 0.85rem;
+  position: relative;
+  font-size: 0.9rem;
+}
+/* 標籤之間用 | 隔開（放在每個標籤右側，最後一個不放） */
+.filters-tags button:not(:last-child)::after {
+  content: '|';
+  position: absolute;
+  right: -17px;
+  top: 3px;
+  color: rgba(255, 255, 255, 0.3);
+  pointer-events: none;
 }
 .cat-section + .cat-section {
   margin-top: clamp(56px, 8vw, 110px);
