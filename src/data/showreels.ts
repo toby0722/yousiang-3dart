@@ -10,7 +10,7 @@ export type Showreel = {
   slug: string;
   title: Bi;
   /** 影片來源與 ID，undefined = 尚未上傳 */
-  video?: { provider: 'youtube' | 'vimeo'; id: string };
+  video?: { provider: 'youtube' | 'vimeo' | 'instagram'; id: string };
   poster: ImageMetadata;
 };
 

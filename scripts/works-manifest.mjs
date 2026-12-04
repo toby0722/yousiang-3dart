@@ -57,6 +57,8 @@ export const works = [
   { slug: 'led-stage', file: '3D 個人作品/2024/LED棚車車.mp4', category: 'personal', year: '2024', title: t('LED 棚車車', 'LED Stage Car') },
   { slug: 'hero-of-island', file: '3D 個人作品/2024/【夢想之都】RPG 地圖《島國勇者 Hero of Island 》.mp4', category: 'personal', year: '2020', title: t('島國勇者 Hero of Island', 'Hero of Island'), tags: ['夢想之都', 'Minecraft'] },
 
+  // 只有圖片（建模作品）：image = 原始圖片，網站封面已放在 src/assets/works/buster-sword/
+  { slug: 'buster-sword', file: null, image: '3D 個人作品/2024/破壞劍/01.png', category: 'personal', year: '2024', order: 1, title: t('3D 建模｜破壞劍', '3D Modeling｜Buster Sword'), cover: false },
   { slug: 'toaster', file: '3D 個人作品/2022/I AM A TOASTER.mp4', category: 'personal', year: '2022', title: t('I AM A TOASTER') },
   { slug: 'ramen', file: '3D 個人作品/2022/Ramen.mp4', category: 'personal', year: '2022', title: t('Ramen') },
 
@@ -64,6 +66,7 @@ export const works = [
 
   // ── 原 MG 和剪輯（2025 → 商業作品，其餘 → 個人作品）──
   { slug: 'sunset-town', file: 'MG和剪輯相關/2025/夕陽小鎮_Final_0502.mp4', category: 'commercial', year: '2025', title: t('夕陽小鎮', 'Sunset Town') },
+  { slug: 'kakubin-oishii-festival', file: '3D商案作品/2026/0525_角瓶_美味祭預告_Final.mov', category: 'commercial', year: '2026', order: 8, title: t('角瓶美味祭'), tags: ['Kakubin'] },
   { slug: 'moon-festival', file: 'MG和剪輯相關/2025/角瓶月見祭_Final_v.3(更換成糰子).mp4', category: 'commercial', year: '2025', title: t('角瓶月見祭', 'Moon Viewing Festival') },
   { slug: 'kickoff-waku', file: 'MG和剪輯相關/2025/0719_聯名餐點Kic-off_story_WAKU_Final.mp4', category: 'commercial', year: '2025', title: t('聯名餐點 Kick-off Story WAKU'), tags: ['聯名餐點'] },
   { slug: 'kickoff-cafe-well', file: 'MG和剪輯相關/2025/0719_聯名餐點Kic-off_story_咖啡井_Final.mp4', category: 'commercial', year: '2025', title: t('聯名餐點 Kick-off Story 咖啡井', 'Collab Meal Kick-off Story, Coffee Well'), tags: ['聯名餐點'] },

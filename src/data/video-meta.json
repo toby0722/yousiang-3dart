@@ -286,5 +286,10 @@
     "ratio": 0.5626,
     "dur": 94,
     "mb": 0
+  },
+  "kakubin-oishii-festival": {
+    "aspect": "1080 / 1920",
+    "ratio": 0.5625,
+    "dur": 18
   }
 }

@@ -16,7 +16,7 @@ const items = showreels.map((r) => ({ ...r, meta: getVideoMeta(r.slug) }));
 const mixed = items.some((r) => r.meta.ratio < 1.2) && items.some((r) => r.meta.ratio >= 1.2);
 // Vimeo 沒有固定的縮圖網址，所以用我們自己的封面當播放前的畫面
 const posters: Record<string, string> = {};
-for (const r of items) if (r.video?.provider === 'vimeo') posters[r.slug] = (await getImage({ src: r.poster, width: 1400 })).src;
+for (const r of items) if ((r.video?.provider === 'vimeo' || r.video?.provider === 'instagram')) posters[r.slug] = (await getImage({ src: r.poster, width: 1400 })).src;
 ---
 
 <div class:list={['showreel-grid', { 'is-side': mixed }]} style={mixed ? `--cols:${items.map((r) => `${r.meta.ratio}fr`).join(' ')}` : undefined}>

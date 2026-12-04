@@ -23,7 +23,7 @@ const works = defineCollection({
       awards: z.array(z.object({ event: bi, award: bi })).default([]),
       description: bi.optional(), // 段落之間空一行
       // 影片：local = public/videos/ 底下的檔名；youtube / vimeo = 影片 ID
-      video: z.object({ provider: z.enum(['local', 'youtube', 'vimeo']), id: z.string() }).optional(),
+      video: z.object({ provider: z.enum(['local', 'youtube', 'vimeo', 'instagram']), id: z.string() }).optional(),
       // 同一個作品有多支影片（例如 Black / Normal / White 版本）：
       // key = src/data/youtube-ids.json 裡的鍵，label = 顯示在影片下方的名稱
       videos: z.array(z.object({ key: z.string(), label: z.string() })).default([]),

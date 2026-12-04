@@ -1,8 +1,9 @@
 ---
 // 本機影片（public/videos）：直接用 <video> 播放，點進頁面就能看。
+// Instagram：IG 不允許一般網站內嵌（會顯示「拒絕連線」），所以點封面直接在新分頁開 Instagram。
 // YouTube / Vimeo：點擊才載入 iframe，頁面載入快，也不會一進頁面就向外部發送追蹤。
 interface Props {
-  provider: 'local' | 'youtube' | 'vimeo';
+  provider: 'local' | 'youtube' | 'vimeo' | 'instagram';
   id: string;
   title: string;
   playLabel: string;
@@ -20,19 +21,30 @@ const embed =
   provider === 'youtube'
     ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`
     : `https://player.vimeo.com/video/${id}?autoplay=1&dnt=1`;
+const igUrl = provider === 'instagram' ? `https://www.instagram.com/${id}/` : '';
 const ytPoster = provider === 'youtube' ? `https://i.ytimg.com/vi/${id}/maxresdefault.jpg` : '';
 const ytFallback = provider === 'youtube' ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : '';
 const tall = ratio < 1.2;
 ---
 
 <div
-  class:list={['video', { 'fit-height': tall }]}
+  class:list={['video', { 'fit-height': tall, 'is-ig': provider === 'instagram' }]}
   style={`--ar:${aspect};--ar-num:${ratio}`}
-  data-embed={provider === 'local' ? undefined : embed}
+  data-embed={provider === 'local' || provider === 'instagram' ? undefined : embed}
   data-title={title}
 >
   {
-    provider === 'local' ? (
+    provider === 'instagram' ? (
+      <a class="video-poster" href={igUrl} target="_blank" rel="noopener noreferrer" aria-label={`${playLabel}: ${title} (Instagram)`}>
+        {poster && <img src={poster} alt="" loading="lazy" />}
+        <span class="play" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        </span>
+        <span class="ig-badge">Instagram ↗</span>
+      </a>
+    ) : provider === 'local' ? (
       <video controls playsinline preload="metadata" poster={poster} src={localSrc} aria-label={title}></video>
     ) : (
       <button class="video-poster" type="button" aria-label={`${playLabel}: ${title}`}>
@@ -50,7 +62,6 @@ const tall = ratio < 1.2;
     )
   }
 </div>
-
 <script>
   document.querySelectorAll<HTMLElement>('.video[data-embed]').forEach((box) => {
     box.querySelector('.video-poster')?.addEventListener('click', () => {

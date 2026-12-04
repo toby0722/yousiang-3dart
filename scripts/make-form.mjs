@@ -1,31 +1,20 @@
 // 產生「網站作品表單.xlsx」：所有作品一列，已有的資料會預先填好。
-// 用法：node scripts/make-form.mjs "<輸出.xlsx>" "<作品影片及圖片 資料夾（用來顯示原始檔完整路徑）>"
+// 用法：npm run make:form   （預設覆蓋 G:/我的雲端硬碟/15.作品集網站/網站作品表單.xlsx，位置見 scripts/paths.mjs）
+// 也可指定： node scripts/make-form.mjs "<輸出.xlsx>" "<原始影片資料夾>"
 // 會把目前網站上的內容（.md 與 youtube-ids.json）帶進表單，所以隨時可以重新產生、再填、再匯入。
 import ExcelJS from 'exceljs';
-import { existsSync, readFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import YAML from 'yaml';
 import { CATEGORY_LABEL, COLS, SHOWREEL_LABEL, urlFromVideoRef } from './form-columns.mjs';
 import { showreels, works } from './works-manifest.mjs';
+import { FORM_PATH, SRC_VIDEOS } from './paths.mjs';
+import { ROOT, sortedWorks } from './site-order.mjs';
 
-const out = process.argv[2];
-const srcRoot = (process.argv[3] ?? '').replace(/[\\/]+$/, '');
-if (!out) {
-  console.error('用法: node scripts/make-form.mjs "<輸出.xlsx>" "<原始影片資料夾>"');
-  process.exit(1);
-}
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const out = process.argv[2] ?? FORM_PATH;
+const srcRoot = (process.argv[3] ?? SRC_VIDEOS).replace(/[\\/]+$/, '');
 const ids = JSON.parse(readFileSync(join(ROOT, 'src/data/youtube-ids.json'), 'utf8'));
 const winPath = (f) => (srcRoot ? `${srcRoot}\\${f.replace(/\//g, '\\')}` : f);
 const url = urlFromVideoRef;
-
-function readMd(slug) {
-  const p = join(ROOT, 'src/content/works', `${slug}.md`);
-  if (!existsSync(p)) return {};
-  const m = readFileSync(p, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/);
-  return m ? YAML.parse(m[1]) ?? {} : {};
-}
 
 const wb = new ExcelJS.Workbook();
 const ws = wb.addWorksheet('作品表單', { views: [{ state: 'frozen', xSplit: 5, ySplit: 1 }] });
@@ -38,17 +27,17 @@ for (const s of showreels) {
     titleZh: s.title.zh, titleEn: s.title.en, youtube: url(ids[s.slug]),
   });
 }
-for (const w of works) {
-  const d = readMd(w.slug);
+for (const w of sortedWorks(works)) {
+  const d = w.d;
   const hasVariants = (w.variants ?? []).length > 0;
   rows.push({
-    category: CATEGORY_LABEL[d.category ?? w.category],
-    year: String(d.year ?? w.year),
+    category: CATEGORY_LABEL[w.category],
+    year: w.year,
     slug: w.slug,
     file: hasVariants
       ? `（${w.variants.length} 個版本，YouTube 網址請依序貼 ${w.variants.length} 行：${w.variants.map((v) => v.label).join(' / ')}）\n` +
         w.variants.map((v) => `${v.label}: ${winPath(v.file)}`).join('\n')
-      : w.file ? winPath(w.file) : '（沒有原始影片檔，只有線上連結）',
+      : w.file ? winPath(w.file) : w.image ? `（只有圖片）${winPath(w.image)}` : '（沒有原始影片檔，只有線上連結）',
     titleZh: d.title?.zh ?? w.title.zh,
     titleEn: d.title?.en ?? w.title.en,
     tags: (d.tags ?? []).join(', '),
@@ -126,5 +115,12 @@ help.getColumn(1).width = 100;
   if (t.startsWith('【') || i === 0) c.font = { bold: true, size: i === 0 ? 14 : 11 };
 });
 
+// 覆蓋前先備份舊檔（避免還沒匯入的填寫被蓋掉）
+if (existsSync(out)) {
+  const bak = join(dirname(out), '_舊版備份');
+  mkdirSync(bak, { recursive: true });
+  const stamp = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '');
+  copyFileSync(out, join(bak, `網站作品表單_${stamp}.xlsx`));
+}
 await wb.xlsx.writeFile(out);
 console.log(`已產生 ${out}（${rows.length} 列）`);
