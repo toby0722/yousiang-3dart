@@ -1,0 +1,28 @@
+---
+import VideoEmbed from './VideoEmbed.astro';
+import { ui, type Lang } from '../i18n/ui';
+import { showreels } from '../data/showreels';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+
+{
+  showreels.length > 0 ? (
+    <div class="showreel-grid">
+      {showreels.map((r) => (
+        <div class="reveal">
+          <VideoEmbed provider={r.provider} id={r.id} title={r.title[lang]} playLabel={t.showreel.play} />
+          <p class="eyebrow" style="margin-top:10px">{r.title[lang]}</p>
+        </div>
+      ))}
+    </div>
+  ) : (
+    <div class="video reveal">
+      <div class="video-empty">{t.showreel.empty}</div>
+    </div>
+  )
+}

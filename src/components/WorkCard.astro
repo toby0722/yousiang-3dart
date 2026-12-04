@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { ui, type Lang } from '../i18n/ui';
+import { localePath } from '../i18n/utils';
+
+interface Props {
+  work: CollectionEntry<'works'>;
+  lang: Lang;
+}
+const { work, lang } = Astro.props;
+const { data } = work;
+const t = ui[lang];
+const href = localePath(lang, `/works/${work.id}/`);
+const ytThumb =
+  data.video?.provider === 'youtube' ? `https://i.ytimg.com/vi/${data.video.id}/hqdefault.jpg` : '';
+---
+
+<a class="card reveal" href={href} data-category={data.category}>
+  <div class="card-media">
+    <span class="card-badge">{t.categories[data.category]}</span>
+    {
+      data.cover ? (
+        <Image
+          src={data.cover}
+          alt=""
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 961px) 33vw, (min-width: 561px) 50vw, 100vw"
+          loading="lazy"
+        />
+      ) : ytThumb ? (
+        <img src={ytThumb} alt="" loading="lazy" />
+      ) : (
+        <div class="no-cover">{data.title[lang]}</div>
+      )
+    }
+  </div>
+  <div class="card-body">
+    <h3 class="card-title">{data.title[lang]}</h3>
+    <span class="card-meta">{data.year}</span>
+  </div>
+</a>
