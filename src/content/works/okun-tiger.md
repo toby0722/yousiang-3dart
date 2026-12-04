@@ -6,6 +6,11 @@ category: commercial
 year: "2025"
 tags:
   - Auchentoshan
-cover: ../../assets/works/okun-tiger-16x9/cover.webp
+videos:
+  - key: okun-tiger-16x9
+    label: "16:9"
+  - key: okun-tiger-17s
+    label: "9:16"
+cover: ../../assets/works/okun-tiger/cover.webp
 order: 4
 ---

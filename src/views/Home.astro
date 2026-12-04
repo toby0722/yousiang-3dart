@@ -8,35 +8,34 @@ import { localePath } from '../i18n/utils';
 import { site, about, career } from '../data/site';
 import { getWorks } from '../lib/works';
 import portrait from '../assets/profile/portrait.webp';
-import hero1 from '../assets/works/ptsd/01.webp';
-import hero2 from '../assets/works/ptsd/02.webp';
-import hero3 from '../assets/works/ptsd/05.webp';
-import hero4 from '../assets/works/ptsd/03.webp';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const t = ui[lang];
-const heroes = [hero1, hero2, hero3, hero4];
+// 首頁背景輪播的片段（由 scripts/make-hero-clips.mjs 產生在 public/hero/）；要增減請同步改那支腳本的 CLIPS
+const HERO_CLIPS = 7;
+const heroBase = `${import.meta.env.BASE_URL}hero/`;
 const featured = (await getWorks()).filter((w) => w.data.featured).slice(0, 6);
 ---
 
 <Base lang={lang} path="/" active="home">
   <section class="hero">
-    <div class="hero-slides" aria-hidden="true">
+    <div class="hero-videos" aria-hidden="true" data-hero-videos>
       {
-        heroes.map((src, i) => (
-          <div class="hero-slide" style={`--i:${i}`}>
-            <Image
-              src={src}
-              alt=""
-              widths={[960, 1600, 2400]}
-              sizes="100vw"
-              loading={i === 0 ? 'eager' : 'lazy'}
-              fetchpriority={i === 0 ? 'high' : 'auto'}
-            />
-          </div>
+        Array.from({ length: HERO_CLIPS }, (_, i) => (
+          <video
+            class:list={['hero-video', { 'is-active': i === 0 }]}
+            muted
+            playsinline
+            disablepictureinpicture
+            tabindex="-1"
+            preload={i === 0 ? 'auto' : 'none'}
+            poster={i === 0 ? `${heroBase}hero-1.jpg` : undefined}
+            src={i === 0 ? `${heroBase}hero-1.mp4` : undefined}
+            data-src={`${heroBase}hero-${i + 1}.mp4`}
+          />
         ))
       }
     </div>
@@ -116,3 +115,56 @@ const featured = (await getWorks()).filter((w) => w.data.featured).slice(0, 6);
     </div>
   </section>
 </Base>
+
+<script>
+  // 首頁背景：幾段作品片段依序淡入淡出播放（靜音、循環）。
+  // 省流量／減少動態的訪客只看第一支的封面；下一支在前一支播放時才預先載入；離開畫面就暫停。
+  const root = document.querySelector<HTMLElement>('[data-hero-videos]');
+  const vids = root ? [...root.querySelectorAll<HTMLVideoElement>('video')] : [];
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || conn?.saveData;
+
+  if (vids.length > 0 && !calm) {
+    let current = 0;
+    let visible = true;
+
+    const load = (v: HTMLVideoElement) => {
+      if (!v.getAttribute('src')) v.src = v.dataset.src!;
+      v.preload = 'auto';
+    };
+    const ready = (v: HTMLVideoElement) =>
+      v.readyState >= 3
+        ? Promise.resolve()
+        : new Promise<void>((done) => {
+            v.addEventListener('canplay', () => done(), { once: true });
+            setTimeout(done, 4000); // 網路太慢就別卡住，直接切換
+          });
+
+    async function show(n: number) {
+      const v = vids[n];
+      load(v);
+      await ready(v);
+      v.currentTime = 0;
+      if (visible) v.play().catch(() => {});
+      vids.forEach((x, k) => x.classList.toggle('is-active', k === n));
+      current = n;
+      load(vids[(n + 1) % vids.length]); // 預先載入下一支
+    }
+
+    vids.forEach((v, k) =>
+      v.addEventListener('ended', () => {
+        if (k === current) show((k + 1) % vids.length);
+      }),
+    );
+
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      const v = vids[current];
+      if (visible) v.play().catch(() => {});
+      else v.pause();
+    }).observe(root!);
+
+    vids[0].play().catch(() => {});
+    load(vids[1]);
+  }
+</script>

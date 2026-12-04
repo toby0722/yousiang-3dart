@@ -7,5 +7,5 @@ year: "2025"
 tags:
   - Horoyoi
 cover: ../../assets/works/kickoff-waku/cover.webp
-order: 11
+order: 10
 ---

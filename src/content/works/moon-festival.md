@@ -5,7 +5,7 @@ title:
 category: commercial
 year: "2025"
 cover: ../../assets/works/moon-festival/cover.webp
-order: 10
+order: 9
 tags:
   - Kakubin
 ---

@@ -27,6 +27,10 @@ const works = defineCollection({
       videos: z.array(z.object({ key: z.string(), label: z.string() })).default([]),
       cover: image().optional(),
       gallery: z.array(image()).default([]),
+      // Before / After 對照滑桿（左邊 before、右邊 after）；標籤可省略，預設「調整前 / 調整後」
+      compare: z
+        .object({ before: image(), after: image(), beforeLabel: bi.optional(), afterLabel: bi.optional() })
+        .optional(),
       order: z.number().default(100), // 同一年內，越小越前面
       featured: z.boolean().default(false), // 是否顯示在首頁
       draft: z.boolean().default(false), // true = 不發布

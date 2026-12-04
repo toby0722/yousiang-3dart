@@ -30,8 +30,15 @@ export const works = [
   { slug: 'okun-zhanji', file: '3D商案作品/2026/歐肯x詹記_Final_v.5.mov', category: 'commercial', year: '2026', title: t('歐肯 × 詹記', 'Okun × Zhanji'), tags: ['歐肯', '詹記'] },
   { slug: 'new-year-gift-box', file: '3D商案作品/2026/過年禮盒_Final_v.4.mov', category: 'commercial', year: '2026', title: t('過年禮盒', 'New Year Gift Box') },
 
-  { slug: 'okun-tiger-16x9', file: '3D商案作品/2025/16-9_歐肯臺虎上市預告_Final_v.4.mov', category: 'commercial', year: '2025', title: t('歐肯臺虎上市預告（16:9）', 'Okun Tiger Launch Trailer (16:9)'), tags: ['歐肯'] },
-  { slug: 'okun-tiger-17s', file: '3D商案作品/2025/17s_歐肯臺虎上市預告_Final_v.2.mov', category: 'commercial', year: '2025', title: t('歐肯臺虎上市預告（17s 直式）', 'Okun Tiger Launch Trailer (17s)'), tags: ['歐肯'] },
+  // 同一個專案的兩種比例：16:9 與 9:16
+  {
+    slug: 'okun-tiger', file: '3D商案作品/2025/16-9_歐肯臺虎上市預告_Final_v.4.mov', category: 'commercial', year: '2025',
+    title: t('歐肯臺虎上市預告', 'Okun Tiger Launch Trailer'), tags: ['歐肯'],
+    variants: [
+      { key: 'okun-tiger-16x9', label: '16:9', file: '3D商案作品/2025/16-9_歐肯臺虎上市預告_Final_v.4.mov' },
+      { key: 'okun-tiger-17s', label: '9:16', file: '3D商案作品/2025/17s_歐肯臺虎上市預告_Final_v.2.mov' },
+    ],
+  },
   { slug: 'felifun-card', file: '3D商案作品/2025/Felifun_Card_Final_v.2.mov', category: 'commercial', year: '2025', title: t('Felifun Card'), tags: ['Felifun'] },
   { slug: 'jimbeam-stage', file: '3D商案作品/2025/JimBeam Stage_Final_v.2.mov', category: 'commercial', year: '2025', title: t('JimBeam Stage'), tags: ['金賓', 'JimBeam'] },
   { slug: 'jimbeam-50ml', file: '3D商案作品/2025/JimBeam50ml上市動畫_Final_v.4.mp4', category: 'commercial', year: '2025', title: t('JimBeam 50ml 上市動畫', 'JimBeam 50ml Launch Animation'), tags: ['金賓', 'JimBeam'] },

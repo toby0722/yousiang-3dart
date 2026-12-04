@@ -38,8 +38,8 @@ description:
 
     For effects, we drew 2D FX in Clip Studio; some were imported into Blender as 3D materials and rendered in-scene, which removed the need for camera tracking in compositing. The rest were composited in After Effects.
 cover: ../../assets/works/core/01.webp
-gallery:
-  - ../../assets/works/core/01.webp
-  - ../../assets/works/core/02.webp
+compare:
+  before: ../../assets/works/core/02.webp
+  after: ../../assets/works/core/01.webp
 order: 1
 ---

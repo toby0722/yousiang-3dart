@@ -7,5 +7,5 @@ year: "2025"
 tags:
   - JimBeam
 cover: ../../assets/works/jimbeam-cfm/cover.webp
-order: 7
+order: 6
 ---

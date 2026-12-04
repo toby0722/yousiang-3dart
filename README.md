@@ -63,6 +63,21 @@ public/videos/                ← 壓縮後的網頁版影片
 
 **Hashtag**：在作品的 `tags: [金賓, JimBeam]` 填品牌或系列名，同標籤的作品可在作品頁一鍵篩選。
 
+**Before / After 對照滑桿**：在作品 `.md` 加
+```yaml
+compare:
+  before: ../../assets/works/<slug>/02.webp   # 左邊
+  after: ../../assets/works/<slug>/01.webp    # 右邊
+  # beforeLabel: { zh: 基礎材質, en: Base }   （選填，預設「調整前 / 調整後」）
+```
+作品頁會在影片下方顯示可拖曳（也能用鍵盤左右鍵）的滑桿；目前用在 Core。
+
+**首頁背景影片**：`public/hero/hero-N.mp4`（每段約 4 秒、靜音、720p，共約 7 MB）。
+要換片段：改 `scripts/make-hero-clips.mjs` 的 `CLIPS`（來源檔與起點秒數），
+執行 `node scripts/make-hero-clips.mjs "<作品影片及圖片資料夾>"`（需要 ffmpeg，可用 `FFMPEG` 指定），
+數量有增減時同步改 `src/views/Home.astro` 的 `HERO_CLIPS`。
+省流量或開啟「減少動態」的訪客只會看到第一支的封面。
+
 **Showreel**：表單最上面兩列填網址，或直接填在 `src/data/youtube-ids.json`（鍵是 `showreel-3d-2025`、`showreel-2024`）。
 
 **自己託管影片（選用）**：`npm run build:works -- "<資料夾>" --encode` 會壓縮網頁版影片到 `public/videos/`，

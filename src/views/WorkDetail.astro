@@ -3,6 +3,7 @@ import { Image, getImage } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import VideoEmbed from '../components/VideoEmbed.astro';
+import CompareSlider from '../components/CompareSlider.astro';
 import WorkCard from '../components/WorkCard.astro';
 import { ui, type Lang } from '../i18n/ui';
 import { localePath, paragraphs } from '../i18n/utils';
@@ -113,6 +114,20 @@ const info = descText ? paragraphs(descText) : [];
       }
     </div>
 
+    {
+      data.compare && (
+        <div class="gallery">
+          <CompareSlider
+            before={data.compare.before}
+            after={data.compare.after}
+            beforeLabel={data.compare.beforeLabel?.[lang] || data.compare.beforeLabel?.zh || t.detail.before}
+            afterLabel={data.compare.afterLabel?.[lang] || data.compare.afterLabel?.zh || t.detail.after}
+            alt={data.title[lang]}
+            sliderLabel={t.detail.slider}
+          />
+        </div>
+      )
+    }
     {
       data.gallery.length > 0 && (
         <div class="gallery">

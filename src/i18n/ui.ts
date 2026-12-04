@@ -39,6 +39,9 @@ export const ui = {
       seeAll: '查看全部',
       watch: '觀看影片',
       back: '返回作品',
+      before: '調整前',
+      after: '調整後',
+      slider: '拖曳對照調整前後',
     },
     contact: {
       title: '聯絡',
@@ -91,6 +94,9 @@ export const ui = {
       seeAll: 'See all works',
       watch: 'Watch video',
       back: 'Back to works',
+      before: 'Before',
+      after: 'After',
+      slider: 'Drag to compare before and after',
     },
     contact: {
       title: 'Contact',
