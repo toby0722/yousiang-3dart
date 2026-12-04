@@ -70,8 +70,8 @@ export const career: CareerItem[] = [
 
 export const about = {
   what: {
-    zh: '我製作 3D 動畫與影像作品，從分鏡、角色表演到打光、合成都能獨立完成。',
-    en: 'I make 3D animation and film work, handling everything from storyboard and character performance to lighting and compositing.',
+    zh: '用 3D 說故事，從第一格分鏡到最後的合成，做出讓人記得的畫面與角色。',
+    en: 'I tell stories in 3D, from the first storyboard frame to the final composite, making images and characters people remember.',
   } as Bi,
   background: {
     zh: '因為遊戲動畫開始接觸動畫，從 Cinema 4D 入門，之後深入 Blender（Eevee / Cycles、節點式三渲二）與 Unreal Engine 5 虛擬製片。大學期間與同伴共同完成畢業專題動畫，並承接過商案與校園影像專案。',
