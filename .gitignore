@@ -30,4 +30,12 @@ raw-assets/
 *.blend
 *.mp4
 *.mov
+# 例外：首頁背景輪播的短片段（共約 5 MB，由 scripts/make-hero-clips.mjs 產生）
+!public/hero/*.mp4
 Thumbs.db
+
+# Claude Code worktrees
+.claude/worktrees/
+
+# 本機託管影片的選用目錄（預設用 YouTube，不放這裡）
+public/videos/

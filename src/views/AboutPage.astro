@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Timeline from '../components/Timeline.astro';
+import { ui, type Lang } from '../i18n/ui';
+import { localePath } from '../i18n/utils';
+import { site, about, career } from '../data/site';
+import portrait from '../assets/profile/portrait.webp';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const facts = [
+  { label: t.about.background, body: about.background[lang] },
+  { label: t.about.approach, body: about.approach[lang] },
+];
+---
+
+<Base lang={lang} path="/about/" active="about" title={t.nav.about}>
+  <section class="container section about-page" style="padding-top:calc(var(--header-h) + clamp(40px,7vw,90px))">
+    <div class="about-layout">
+      <figure class="about-portrait reveal">
+        <Image src={portrait} alt={site.fullName[lang]} widths={[480, 960, 1200]} sizes="(min-width: 901px) 40vw, 100vw" loading="eager" />
+        <figcaption>
+          <strong>{site.fullName[lang]}</strong>
+          <span>{site.title[lang]}</span>
+        </figcaption>
+      </figure>
+
+      <div class="about-body">
+        <p class="eyebrow reveal">{t.nav.about}</p>
+        <h1 class="about-statement reveal">{about.what[lang]}</h1>
+
+        <dl class="about-facts">
+          {
+            facts.map((f, i) => (
+              <div class="about-fact reveal">
+                <dt>
+                  <span class="num">{String(i + 1).padStart(2, '0')}</span>
+                  {f.label}
+                </dt>
+                <dd>{f.body}</dd>
+              </div>
+            ))
+          }
+          <div class="about-fact reveal">
+            <dt>
+              <span class="num">03</span>
+              {t.about.software}
+            </dt>
+            <dd>
+              <ul class="tags">
+                {about.software.map((s) => <li>{s}</li>)}
+              </ul>
+            </dd>
+          </div>
+        </dl>
+
+        <a class="about-cta reveal" href={localePath(lang, '/contact/')}>
+          <span>{t.contact.title}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" id="career" style="padding-top:0">
+    <h2 class="h-section reveal" style="margin-bottom:clamp(36px,5vw,64px)">{t.about.career}</h2>
+    <Timeline items={career} lang={lang} />
+  </section>
+</Base>

@@ -1,0 +1,27 @@
+---
+import { ui, type Lang } from '../i18n/ui';
+import { site } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer reveal">
+  <ul>
+    <li><a href={`mailto:${site.email}`}>{t.contact.email}</a></li>
+    {
+      site.socials.map((s) => (
+        <li>
+          <a href={s.url} target="_blank" rel="noopener noreferrer">
+            {s.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <small>© {year} {site.name}</small>
+</footer>

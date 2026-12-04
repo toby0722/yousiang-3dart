@@ -1,0 +1,176 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkCard from '../components/WorkCard.astro';
+import ShowreelBlock from '../components/ShowreelBlock.astro';
+import { ui, type Lang } from '../i18n/ui';
+import { localePath } from '../i18n/utils';
+import { Image } from 'astro:assets';
+import { site, about, career } from '../data/site';
+import Timeline from '../components/Timeline.astro';
+import portrait from '../assets/profile/portrait.webp';
+import { getWorks } from '../lib/works';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+// 首頁背景輪播的片段（由 scripts/make-hero-clips.mjs 產生在 public/hero/）；要增減請同步改那支腳本的 CLIPS
+const HERO_CLIPS = 6;
+const heroBase = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/hero/`;
+const featured = (await getWorks()).filter((w) => w.data.featured).slice(0, 6);
+---
+
+<Base lang={lang} path="/" active="home">
+  <section class="hero">
+    <div class="hero-videos" aria-hidden="true" data-hero-videos>
+      {
+        Array.from({ length: HERO_CLIPS }, (_, i) => (
+          <video
+            class:list={['hero-video', { 'is-active': i === 0 }]}
+            muted
+            playsinline
+            disablepictureinpicture
+            tabindex="-1"
+            preload={i === 0 ? 'auto' : 'none'}
+            poster={i === 0 ? `${heroBase}hero-1.jpg` : undefined}
+            src={i === 0 ? `${heroBase}hero-1.mp4` : undefined}
+            data-src={`${heroBase}hero-${i + 1}.mp4`}
+          />
+        ))
+      }
+    </div>
+    <div class="hero-inner">
+      <h1 class="display">{site.heroName}</h1>
+      <p class="hero-role">{site.title[lang]}</p>
+      <p class="hero-mail"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+    </div>
+    <a class="scroll-cue" href="#showreel">
+      <span>{t.hero.scroll}</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="m6 9 6 6 6-6"></path>
+      </svg>
+    </a>
+  </section>
+
+  <div class="after-hero">
+  <section class="section container" id="showreel">
+    <h2 class="h-section reveal" style="margin-bottom:clamp(24px,4vw,48px)">{t.home.showreel}</h2>
+    <ShowreelBlock lang={lang} />
+  </section>
+
+  <section class="section container" id="works" style="padding-top:0">
+    <div class="section-head">
+      <h2 class="h-section reveal">{t.home.works}</h2>
+      <a class="text-link reveal" href={localePath(lang, '/works/')}>{t.home.allWorks}</a>
+    </div>
+    <div class="grid">
+      {featured.map((w) => <WorkCard work={w} lang={lang} />)}
+    </div>
+  </section>
+
+  <section class="section container" id="about" style="padding-top:0">
+    <div class="section-head">
+      <h2 class="h-section reveal">{t.home.about}</h2>
+    </div>
+    <div class="about-layout">
+      <figure class="about-portrait reveal">
+        <Image src={portrait} alt={site.fullName[lang]} widths={[480, 960]} sizes="(min-width: 901px) 30vw, 300px" />
+        <figcaption>
+          <strong>{site.fullName[lang]}</strong>
+          <span>{site.title[lang]}</span>
+        </figcaption>
+      </figure>
+      <div class="about-body">
+        <p class="about-statement reveal" style="margin-top:0">{about.what[lang]}</p>
+        <dl class="about-facts">
+          <div class="about-fact reveal">
+            <dt><span class="num">01</span>{t.about.background}</dt>
+            <dd>{about.background[lang]}</dd>
+          </div>
+          <div class="about-fact reveal">
+            <dt><span class="num">02</span>{t.about.approach}</dt>
+            <dd>{about.approach[lang]}</dd>
+          </div>
+          <div class="about-fact reveal">
+            <dt><span class="num">03</span>{t.about.software}</dt>
+            <dd>
+              <ul class="tags">{about.software.map((x) => <li>{x}</li>)}</ul>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" id="career" style="padding-top:0">
+    <h2 class="h-section reveal" style="margin-bottom:clamp(36px,5vw,64px)">{t.about.career}</h2>
+    <Timeline items={career} lang={lang} />
+  </section>
+  </div>
+</Base>
+
+<script>
+  // 首頁背景：幾段作品片段依序交叉淡入淡出播放（靜音、循環）。
+  // 省流量／減少動態的訪客只看第一支的封面；下一支在前一支播放時才預先載入；離開畫面就暫停。
+  const root = document.querySelector<HTMLElement>('[data-hero-videos]');
+  const vids = root ? [...root.querySelectorAll<HTMLVideoElement>('video')] : [];
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || conn?.saveData;
+
+  if (vids.length > 0 && !calm) {
+    let current = 0;
+    let visible = true;
+
+    const load = (v: HTMLVideoElement) => {
+      if (!v.getAttribute('src')) v.src = v.dataset.src!;
+      v.preload = 'auto';
+    };
+    const ready = (v: HTMLVideoElement) =>
+      v.readyState >= 3
+        ? Promise.resolve()
+        : new Promise<void>((done) => {
+            v.addEventListener('canplay', () => done(), { once: true });
+            setTimeout(done, 4000); // 網路太慢就別卡住，直接切換
+          });
+
+    // 交叉淡入：目前這支還剩 LEAD 秒時，下一支就開始播並淡入，
+    // 淡出的那支同時還在播放，所以切換時畫面不會定格。LEAD 要略大於 CSS 的淡入淡出時間（1.2 秒）。
+    const LEAD = 1.4;
+    let switching = false;
+
+    async function crossfade() {
+      if (switching) return;
+      switching = true;
+      const old = vids[current];
+      const n = (current + 1) % vids.length;
+      const v = vids[n];
+      load(v);
+      await ready(v);
+      v.currentTime = 0;
+      await v.play().catch(() => {});
+      old.classList.remove('is-active');
+      v.classList.add('is-active');
+      current = n;
+      load(vids[(n + 1) % vids.length]); // 預先載入再下一支
+      switching = false;
+    }
+
+    function tick() {
+      const v = vids[current];
+      if (visible && !v.paused && v.duration && v.duration - v.currentTime <= LEAD) crossfade();
+      requestAnimationFrame(tick);
+    }
+
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      const v = vids[current];
+      if (visible) v.play().catch(() => {});
+      else v.pause();
+    }).observe(root!);
+
+    vids[0].play().catch(() => {});
+    load(vids[1]);
+    requestAnimationFrame(tick);
+  }
+</script>

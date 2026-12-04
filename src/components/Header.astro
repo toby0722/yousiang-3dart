@@ -1,0 +1,50 @@
+---
+import { ui, type Lang } from '../i18n/ui';
+import { localePath, otherLang } from '../i18n/utils';
+import { site } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  path: string;
+  active?: string;
+}
+const { lang, path, active } = Astro.props;
+const t = ui[lang];
+const alt = otherLang(lang);
+
+const items = [
+  { key: 'home', href: localePath(lang, '/'), label: t.nav.home },
+  { key: 'showreel', href: localePath(lang, '/showreel/'), label: t.nav.showreel },
+  { key: 'works', href: localePath(lang, '/works/'), label: t.nav.works },
+  { key: 'about', href: localePath(lang, '/about/'), label: t.nav.about },
+  { key: 'contact', href: localePath(lang, '/contact/'), label: t.nav.contact },
+];
+---
+
+<header class="site-header">
+  <a class="brand" href={localePath(lang, '/')}>{site.name}</a>
+  <nav id="site-nav" class="nav" aria-label="Main">
+    <ul>
+      {
+        items.map((i) => (
+          <li>
+            <a href={i.href} aria-current={active === i.key ? 'page' : undefined}>
+              {i.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <a
+    class="lang-switch"
+    href={localePath(alt, path)}
+    lang={alt === 'zh' ? 'zh-Hant' : 'en'}
+    hreflang={alt === 'zh' ? 'zh-Hant' : 'en'}
+    aria-label={t.langSwitchLabel}>{t.langSwitch}</a
+  >
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+    <span></span>
+    <span></span>
+  </button>
+</header>

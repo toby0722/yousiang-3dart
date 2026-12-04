@@ -1,0 +1,164 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkCard from '../components/WorkCard.astro';
+import { ui, type Lang } from '../i18n/ui';
+import { getWorks, getWorksGrouped } from '../lib/works';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const groups = await getWorksGrouped();
+const all = await getWorks();
+
+// 第二排按鈕：「全部」顯示所有年份；各分類依其細分方式顯示（品牌標籤或年份）；主要作品沒有第二排
+const allYears = [...new Set(all.map((w) => w.data.year))].sort((a, b) => parseInt(b) - parseInt(a));
+const subRows = [
+  { scope: 'all', kind: 'year', items: allYears.map((y) => ({ value: y, label: y })) },
+  ...groups
+    .filter((g) => g.mode !== 'none')
+    .map((g) => ({
+      scope: g.category,
+      kind: g.mode,
+      items: g.sections.map((s) => ({
+        value: s.key,
+        label: g.mode === 'brand' ? (s.key === '__none' ? t.works.other : `#${s.key}`) : s.key,
+      })),
+    })),
+];
+---
+
+<Base lang={lang} path="/works/" active="works" title={t.works.title}>
+  <section class="container page-top section" style="padding-top:calc(var(--header-h) + clamp(40px,7vw,90px))">
+    <h1 class="display">{t.works.title}</h1>
+
+    <div class="filters" role="group" aria-label={t.works.title}>
+      <button type="button" data-cat-filter="all" aria-pressed="true">{t.works.all}</button>
+      {
+        groups.map((g) => (
+          <button type="button" data-cat-filter={g.category} aria-pressed="false">
+            {t.categories[g.category]}
+          </button>
+        ))
+      }
+    </div>
+    {
+      subRows.map((row) => (
+        <div class="filters filters-tags" role="group" data-sub-scope={row.scope} hidden={row.scope !== 'all'}>
+          {row.items.map((it) => (
+            <button type="button" data-sub-kind={row.kind} data-sub-value={it.value.toLowerCase()} aria-pressed="false">
+              {it.label}
+            </button>
+          ))}
+        </div>
+      ))
+    }
+    <!-- 從作品頁的 #hashtag 連結進來時才會出現的臨時篩選 -->
+    <div class="filters filters-tags" data-sub-scope="url-tag" hidden>
+      <button type="button" data-sub-kind="tag" data-sub-value="" aria-pressed="true"></button>
+    </div>
+
+    <div id="works-list">
+      {
+        groups.map((g) => (
+          <section class="cat-section" data-cat={g.category} aria-labelledby={`cat-${g.category}`}>
+            <h2 class="cat-title" id={`cat-${g.category}`}>{t.categories[g.category]}</h2>
+            {g.sections.map((s) => (
+              <div class="year-group">
+                {g.mode !== 'none' && (
+                  <h3 class="year-title">{g.mode === 'brand' ? (s.key === '__none' ? t.works.other : `#${s.key}`) : s.key}</h3>
+                )}
+                <div class="grid">
+                  {s.works.map((w) => (
+                    <WorkCard work={w} lang={lang} />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </section>
+        ))
+      }
+    </div>
+    <p class="empty-note" id="works-empty" hidden>{t.works.empty}</p>
+  </section>
+</Base>
+
+<script>
+  const catButtons = document.querySelectorAll<HTMLButtonElement>('[data-cat-filter]');
+  const subRows = document.querySelectorAll<HTMLElement>('[data-sub-scope]');
+  const cards = document.querySelectorAll<HTMLElement>('#works-list .card');
+  const empty = document.getElementById('works-empty');
+
+  // 目前狀態：分類 + 第二排選中的項目（再點一次取消）
+  let cat = 'all';
+  let sub: { kind: string; value: string } | null = null;
+  let urlTag: string | null = null;
+
+  function matches(c: HTMLElement) {
+    if (cat !== 'all' && c.dataset.category !== cat) return false;
+    if (!sub) return true;
+    if (sub.kind === 'year') return c.dataset.year === sub.value;
+    if (sub.kind === 'brand') return (c.dataset.brand || '__none') === sub.value;
+    if (sub.kind === 'tag') return (c.dataset.tags ?? '').split('|').includes(sub.value);
+    return true;
+  }
+
+  function render() {
+    catButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.catFilter === cat)));
+    // 只顯示目前分類的第二排；URL 標籤篩選時顯示臨時按鈕
+    subRows.forEach((r) => {
+      const scope = r.dataset.subScope;
+      r.hidden = urlTag && sub?.kind === 'tag' ? scope !== 'url-tag' : scope !== cat;
+    });
+    document.querySelectorAll<HTMLButtonElement>('[data-sub-kind]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(!!sub && b.dataset.subKind === sub.kind && b.dataset.subValue === sub.value));
+    });
+    cards.forEach((c) => {
+      c.hidden = !matches(c);
+      c.classList.add('in'); // 篩選後立即顯示，不等捲動
+    });
+    // 沒有可見作品的分區與分類一併隱藏
+    document.querySelectorAll<HTMLElement>('.year-group').forEach((g) => {
+      g.hidden = !g.querySelector('.card:not([hidden])');
+    });
+    document.querySelectorAll<HTMLElement>('.cat-section').forEach((s) => {
+      s.hidden = !s.querySelector('.year-group:not([hidden])');
+    });
+    if (empty) empty.hidden = [...cards].some((c) => !c.hidden);
+  }
+
+  catButtons.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      cat = btn.dataset.catFilter ?? 'all';
+      sub = null; // 換分類就清掉第二排的選擇，因為第二排的內容不一樣
+      urlTag = null;
+      render();
+    }),
+  );
+  document.querySelectorAll<HTMLButtonElement>('[data-sub-kind]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      if (btn.dataset.subKind === 'tag') {
+        sub = null; // 臨時的標籤按鈕：點一下就取消
+        urlTag = null;
+      } else {
+        const next = { kind: btn.dataset.subKind ?? '', value: btn.dataset.subValue ?? '' };
+        sub = sub && sub.kind === next.kind && sub.value === next.value ? null : next;
+      }
+      render();
+    }),
+  );
+
+  // 從作品頁的 #hashtag 連結進來：/works/?tag=金賓
+  const tag = new URLSearchParams(location.search).get('tag')?.toLowerCase();
+  if (tag) {
+    const chip = document.querySelector<HTMLButtonElement>('[data-sub-scope="url-tag"] button');
+    if (chip && [...cards].some((c) => (c.dataset.tags ?? '').split('|').includes(tag))) {
+      chip.textContent = `#${new URLSearchParams(location.search).get('tag')} ✕`;
+      chip.dataset.subValue = tag;
+      urlTag = tag;
+      sub = { kind: 'tag', value: tag };
+      render();
+    }
+  }
+</script>
