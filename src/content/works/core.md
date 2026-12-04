@@ -37,6 +37,55 @@ description:
     In the technical tests we used Eevee's node system to split the lit RGB channels into key, fill and rim light, so each object's tone and highlight area could be controlled independently. Combined with hand-painted textures, this became the toon-rendered, hand-drawn look of the film.
 
     For effects, we drew 2D FX in Clip Studio; some were imported into Blender as 3D materials and rendered in-scene, which removed the need for camera tracking in compositing. The rest were composited in After Effects.
+awards:
+  - event:
+      zh: 金點新秀設計獎
+      en: Golden Pin Young Talent Design Award
+    award:
+      zh: 年度最佳設計獎 數位影像設計類
+      en: Best Design of the Year – Digital Image Design
+  - event:
+      zh: 放視大賞
+      en: Fun Vision Awards
+    award:
+      zh: 最佳技術與特效
+      en: Best Technology & Effects
+  - event:
+      zh: 放視大賞
+      en: Fun Vision Awards
+    award:
+      zh: 最佳美術設計
+      en: Best Art Design
+  - event:
+      zh: 放視大賞
+      en: Fun Vision Awards
+    award:
+      zh: 最佳故事
+      en: Best Story
+  - event:
+      zh: 巴哈姆特 ACG
+      en: Bahamut ACG Awards
+    award:
+      zh: 最佳美術
+      en: Best Art
+  - event:
+      zh: 洛杉磯獨立影展
+      en: Los Angeles Independent Film Festival
+    award:
+      zh: 最佳學生作品
+      en: Best Student Film
+  - event:
+      zh: 俄羅斯索契影展
+      en: Sochi Film Festival (Russia)
+    award:
+      zh: 最佳動畫片
+      en: Best Animated Film
+  - event:
+      zh: 西班牙停格影展
+      en: Spain Stop-Motion Film Festival
+    award:
+      zh: 最佳奇幻片
+      en: Best Fantasy Film
 cover: ../../assets/works/core/cover.webp
 compare:
   before: ../../assets/works/core/02.webp

@@ -572,12 +572,9 @@ button {
 }
 .about-portrait {
   max-width: 380px;
-  position: sticky;
-  top: calc(var(--header-h) + 24px);
 }
 @media (max-width: 900px) {
   .about-portrait {
-    position: static;
     max-width: 300px;
   }
 }
@@ -972,4 +969,37 @@ button {
       transform: translateY(22px);
     }
   }
+}
+
+/* ───────── Awards ───────── */
+.awards {
+  margin-top: clamp(40px, 6vw, 80px);
+}
+.awards-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.awards-list li {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 20px 8px 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.awards-list svg {
+  flex: none;
+  margin-top: 2px;
+}
+.award-event {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+}
+.award-name {
+  display: block;
+  margin-top: 2px;
+  font-size: 1.05rem;
 }

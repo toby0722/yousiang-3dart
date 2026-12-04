@@ -19,6 +19,8 @@ const works = defineCollection({
       software: z.array(z.string()).default([]),
       role: bi.optional(),
       credits: bi.optional(),
+      // 得獎紀錄：event = 影展／獎項名稱，award = 獎項
+      awards: z.array(z.object({ event: bi, award: bi })).default([]),
       description: bi.optional(), // 段落之間空一行
       // 影片：local = public/videos/ 底下的檔名；youtube / vimeo = 影片 ID
       video: z.object({ provider: z.enum(['local', 'youtube', 'vimeo']), id: z.string() }).optional(),
