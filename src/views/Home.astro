@@ -5,7 +5,8 @@ import ShowreelBlock from '../components/ShowreelBlock.astro';
 import { ui, type Lang } from '../i18n/ui';
 import { localePath } from '../i18n/utils';
 import { Image } from 'astro:assets';
-import { site, about } from '../data/site';
+import { site, about, career } from '../data/site';
+import Timeline from '../components/Timeline.astro';
 import portrait from '../assets/profile/portrait.webp';
 import { getWorks } from '../lib/works';
 
@@ -101,6 +102,11 @@ const featured = (await getWorks()).filter((w) => w.data.featured).slice(0, 6);
         </dl>
       </div>
     </div>
+  </section>
+
+  <section class="section container" id="career" style="padding-top:0">
+    <h2 class="h-section reveal" style="margin-bottom:clamp(36px,5vw,64px)">{t.about.career}</h2>
+    <Timeline items={career} lang={lang} />
   </section>
   </div>
 </Base>
