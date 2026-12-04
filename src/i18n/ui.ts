@@ -9,7 +9,7 @@ export const ui = {
     langSwitchLabel: 'Switch to English',
     skip: '跳到主要內容',
     hero: { scroll: '向下捲動' },
-    home: { showreel: 'Showreel', works: '精選作品', about: '關於我', allWorks: '查看全部作品', awardsCount: (n: number) => `得獎 ${n} 項` },
+    home: { showreel: 'Showreel', works: '精選作品', about: '關於我', allWorks: '查看全部作品', aboutMore: '更多關於我', awardsCount: (n: number) => `得獎 ${n} 項` },
     about: {
       what: '我做什麼',
       background: '背景',
@@ -65,7 +65,7 @@ export const ui = {
     langSwitchLabel: '切換為中文',
     skip: 'Skip to content',
     hero: { scroll: 'scroll down' },
-    home: { showreel: 'Showreel', works: 'Selected Works', about: 'About me', allWorks: 'View all works', awardsCount: (n: number) => `${n} awards` },
+    home: { showreel: 'Showreel', works: 'Selected Works', about: 'About me', allWorks: 'View all works', aboutMore: 'More about me', awardsCount: (n: number) => `${n} awards` },
     about: {
       what: 'What I do',
       background: 'Background',

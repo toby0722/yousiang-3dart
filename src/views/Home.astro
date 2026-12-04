@@ -4,7 +4,9 @@ import WorkCard from '../components/WorkCard.astro';
 import ShowreelBlock from '../components/ShowreelBlock.astro';
 import { ui, type Lang } from '../i18n/ui';
 import { localePath } from '../i18n/utils';
-import { site } from '../data/site';
+import { Image } from 'astro:assets';
+import { site, about } from '../data/site';
+import portrait from '../assets/profile/portrait.webp';
 import { getWorks } from '../lib/works';
 
 interface Props {
@@ -63,6 +65,41 @@ const featured = (await getWorks()).filter((w) => w.data.featured).slice(0, 6);
     </div>
     <div class="grid">
       {featured.map((w) => <WorkCard work={w} lang={lang} />)}
+    </div>
+  </section>
+
+  <section class="section container" id="about" style="padding-top:0">
+    <div class="section-head">
+      <h2 class="h-section reveal">{t.home.about}</h2>
+      <a class="text-link reveal" href={localePath(lang, '/about/')}>{t.home.aboutMore}</a>
+    </div>
+    <div class="about-layout">
+      <figure class="about-portrait reveal">
+        <Image src={portrait} alt={site.fullName[lang]} widths={[480, 960]} sizes="(min-width: 901px) 30vw, 300px" />
+        <figcaption>
+          <strong>{site.fullName[lang]}</strong>
+          <span>{site.title[lang]}</span>
+        </figcaption>
+      </figure>
+      <div class="about-body">
+        <p class="about-statement reveal" style="margin-top:0">{about.what[lang]}</p>
+        <dl class="about-facts">
+          <div class="about-fact reveal">
+            <dt><span class="num">01</span>{t.about.background}</dt>
+            <dd>{about.background[lang]}</dd>
+          </div>
+          <div class="about-fact reveal">
+            <dt><span class="num">02</span>{t.about.approach}</dt>
+            <dd>{about.approach[lang]}</dd>
+          </div>
+          <div class="about-fact reveal">
+            <dt><span class="num">03</span>{t.about.software}</dt>
+            <dd>
+              <ul class="tags">{about.software.map((x) => <li>{x}</li>)}</ul>
+            </dd>
+          </div>
+        </dl>
+      </div>
     </div>
   </section>
   </div>
