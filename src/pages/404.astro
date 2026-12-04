@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { localePath } from '../i18n/utils';
+import { ui } from '../i18n/ui';
+const t = ui.zh;
+---
+
+<Base lang="zh" path="/" title={t.notFound.title}>
+  <section class="container page-top section" style="text-align:center">
+    <h1 class="display">404</h1>
+    <p class="muted" style="margin:16px 0 28px">{t.notFound.title}</p>
+    <a class="text-link" href={localePath('zh', '/')}>{t.notFound.back}</a>
+  </section>
+</Base>

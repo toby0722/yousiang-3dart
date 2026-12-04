@@ -1,0 +1,107 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import VideoEmbed from '../components/VideoEmbed.astro';
+import WorkCard from '../components/WorkCard.astro';
+import { ui, type Lang } from '../i18n/ui';
+import { localePath, paragraphs } from '../i18n/utils';
+import { getWorks, nextWorks } from '../lib/works';
+
+interface Props {
+  work: CollectionEntry<'works'>;
+  lang: Lang;
+}
+const { work, lang } = Astro.props;
+const { data } = work;
+const t = ui[lang];
+const next = nextWorks(await getWorks(), work.id, 3);
+---
+
+<Base
+  lang={lang}
+  path={`/works/${work.id}/`}
+  active="works"
+  title={data.title[lang]}
+  description={data.subtitle[lang]}
+>
+  <article class="container page-top">
+    <h1 class="display detail-title">{data.title[lang]}</h1>
+    <p class="detail-sub">{data.subtitle[lang]}</p>
+
+    <div class="hero-media">
+      {
+        data.video ? (
+          <VideoEmbed
+            provider={data.video.provider}
+            id={data.video.id}
+            title={data.title[lang]}
+            playLabel={t.detail.watch}
+          />
+        ) : (
+          data.cover && (
+            <Image src={data.cover} alt={data.title[lang]} widths={[800, 1400, 2400]} sizes="100vw" loading="eager" />
+          )
+        )
+      }
+    </div>
+
+    <div class="detail-meta">
+      <dl>
+        <div>
+          <dt>{t.detail.project}</dt>
+          <dd>{data.title[lang]}</dd>
+        </div>
+        <div>
+          <dt>{t.detail.software}</dt>
+          <dd>{data.software.join(', ')}</dd>
+        </div>
+        <div>
+          <dt>{t.detail.role}</dt>
+          <dd>{data.role[lang]}</dd>
+        </div>
+        <div>
+          <dt>{t.detail.year}</dt>
+          <dd>{data.year}</dd>
+        </div>
+        <div>
+          <dt>{t.detail.credits}</dt>
+          <dd>{data.credits[lang]}</dd>
+        </div>
+      </dl>
+      <div>
+        <p class="eyebrow" style="margin-bottom:12px">{t.detail.info}</p>
+        <div class="detail-info">
+          {paragraphs(data.description[lang]).map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+    </div>
+
+    {
+      data.gallery.length > 0 && (
+        <div class="gallery">
+          {data.gallery.map((img) => (
+            <Image
+              class="reveal"
+              src={img}
+              alt={`${data.title[lang]}`}
+              widths={[800, 1400, 2400]}
+              sizes="(min-width: 1400px) 1320px, 100vw"
+              loading="lazy"
+            />
+          ))}
+        </div>
+      )
+    }
+  </article>
+
+  <section class="next section container" style="margin-top:clamp(56px,8vw,110px)">
+    <div class="section-head">
+      <h2 class="h-section">{t.detail.next}</h2>
+      <a class="text-link" href={localePath(lang, '/works/')}>{t.detail.seeAll}</a>
+    </div>
+    <div class="grid">
+      {next.map((w) => <WorkCard work={w} lang={lang} />)}
+    </div>
+  </section>
+</Base>

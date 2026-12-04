@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkCard from '../components/WorkCard.astro';
+import { ui, type Lang } from '../i18n/ui';
+import { getWorks } from '../lib/works';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const works = await getWorks();
+// 只列出實際有作品的分類，順序依字典
+const categories = (Object.keys(t.categories) as (keyof typeof t.categories)[]).filter((c) =>
+  works.some((w) => w.data.category === c),
+);
+---
+
+<Base lang={lang} path="/works/" active="works" title={t.works.title}>
+  <section class="container page-top section" style="padding-top:calc(var(--header-h) + clamp(40px,7vw,90px))">
+    <h1 class="display">{t.works.title}</h1>
+
+    <div class="filters" role="group" aria-label={t.works.title}>
+      <button type="button" data-filter="all" aria-pressed="true">{t.works.all}</button>
+      {
+        categories.map((c) => (
+          <button type="button" data-filter={c} aria-pressed="false">
+            {t.categories[c]}
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="grid" id="works-grid">
+      {works.map((w) => <WorkCard work={w} lang={lang} />)}
+    </div>
+    <p class="empty-note" id="works-empty" hidden>{t.works.empty}</p>
+  </section>
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filters button');
+  const cards = document.querySelectorAll<HTMLElement>('#works-grid .card');
+  const empty = document.getElementById('works-empty');
+
+  buttons.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      let shown = 0;
+      cards.forEach((c) => {
+        const match = f === 'all' || c.dataset.category === f;
+        c.hidden = !match;
+        c.classList.add('in'); // 篩選後立即顯示，不等捲動
+        if (match) shown++;
+      });
+      if (empty) empty.hidden = shown > 0;
+    }),
+  );
+</script>

@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import ShowreelBlock from '../components/ShowreelBlock.astro';
+import { ui, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+
+<Base lang={lang} path="/showreel/" active="showreel" title={t.showreel.title}>
+  <section class="container page-top section" style="padding-top:calc(var(--header-h) + clamp(40px,7vw,90px))">
+    <h1 class="display" style="margin-bottom:clamp(28px,5vw,56px)">{t.showreel.title}</h1>
+    <ShowreelBlock lang={lang} />
+  </section>
+</Base>
