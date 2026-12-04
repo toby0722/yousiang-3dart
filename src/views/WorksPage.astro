@@ -2,18 +2,15 @@
 import Base from '../layouts/Base.astro';
 import WorkCard from '../components/WorkCard.astro';
 import { ui, type Lang } from '../i18n/ui';
-import { getWorks } from '../lib/works';
+import { collectTags, getWorks, getWorksGrouped } from '../lib/works';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const t = ui[lang];
-const works = await getWorks();
-// 只列出實際有作品的分類，順序依字典
-const categories = (Object.keys(t.categories) as (keyof typeof t.categories)[]).filter((c) =>
-  works.some((w) => w.data.category === c),
-);
+const groups = await getWorksGrouped();
+const tags = collectTags(await getWorks(), 2);
 ---
 
 <Base lang={lang} path="/works/" active="works" title={t.works.title}>
@@ -23,16 +20,43 @@ const categories = (Object.keys(t.categories) as (keyof typeof t.categories)[]).
     <div class="filters" role="group" aria-label={t.works.title}>
       <button type="button" data-filter="all" aria-pressed="true">{t.works.all}</button>
       {
-        categories.map((c) => (
-          <button type="button" data-filter={c} aria-pressed="false">
-            {t.categories[c]}
+        groups.map((g) => (
+          <button type="button" data-filter={`cat:${g.category}`} aria-pressed="false">
+            {t.categories[g.category]}
           </button>
         ))
       }
     </div>
+    {
+      tags.length > 0 && (
+        <div class="filters filters-tags" role="group" aria-label="Hashtags">
+          {tags.map((tag) => (
+            <button type="button" data-filter={`tag:${tag.label.toLowerCase()}`} aria-pressed="false">
+              #{tag.label}
+            </button>
+          ))}
+        </div>
+      )
+    }
 
-    <div class="grid" id="works-grid">
-      {works.map((w) => <WorkCard work={w} lang={lang} />)}
+    <div id="works-list">
+      {
+        groups.map((g) => (
+          <section class="cat-section" data-cat={g.category} aria-labelledby={`cat-${g.category}`}>
+            <h2 class="cat-title" id={`cat-${g.category}`}>{t.categories[g.category]}</h2>
+            {g.years.map((y) => (
+              <div class="year-group">
+                <h3 class="year-title">{y.year}</h3>
+                <div class="grid">
+                  {y.works.map((w) => (
+                    <WorkCard work={w} lang={lang} />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </section>
+        ))
+      }
     </div>
     <p class="empty-note" id="works-empty" hidden>{t.works.empty}</p>
   </section>
@@ -40,21 +64,34 @@ const categories = (Object.keys(t.categories) as (keyof typeof t.categories)[]).
 
 <script>
   const buttons = document.querySelectorAll<HTMLButtonElement>('.filters button');
-  const cards = document.querySelectorAll<HTMLElement>('#works-grid .card');
+  const cards = document.querySelectorAll<HTMLElement>('#works-list .card');
   const empty = document.getElementById('works-empty');
 
-  buttons.forEach((btn) =>
-    btn.addEventListener('click', () => {
-      const f = btn.dataset.filter;
-      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      let shown = 0;
-      cards.forEach((c) => {
-        const match = f === 'all' || c.dataset.category === f;
-        c.hidden = !match;
-        c.classList.add('in'); // 篩選後立即顯示，不等捲動
-        if (match) shown++;
-      });
-      if (empty) empty.hidden = shown > 0;
-    }),
-  );
+  function apply(filter: string) {
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
+    const [kind, value] = filter.split(/:(.*)/s);
+    cards.forEach((c) => {
+      const tags = (c.dataset.tags ?? '').split('|');
+      const match =
+        filter === 'all' ||
+        (kind === 'cat' && c.dataset.category === value) ||
+        (kind === 'tag' && tags.includes(value));
+      c.hidden = !match;
+      c.classList.add('in'); // 篩選後立即顯示，不等捲動
+    });
+    // 沒有可見作品的年份與分類區塊一併隱藏
+    document.querySelectorAll<HTMLElement>('.year-group').forEach((g) => {
+      g.hidden = !g.querySelector('.card:not([hidden])');
+    });
+    document.querySelectorAll<HTMLElement>('.cat-section').forEach((s) => {
+      s.hidden = !s.querySelector('.year-group:not([hidden])');
+    });
+    if (empty) empty.hidden = [...cards].some((c) => !c.hidden);
+  }
+
+  buttons.forEach((btn) => btn.addEventListener('click', () => apply(btn.dataset.filter ?? 'all')));
+
+  // 從作品頁的 #hashtag 連結進來：/works/?tag=金賓
+  const tag = new URLSearchParams(location.search).get('tag')?.toLowerCase();
+  if (tag && [...buttons].some((b) => b.dataset.filter === `tag:${tag}`)) apply(`tag:${tag}`);
 </script>

@@ -1,15 +1,76 @@
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import videoMeta from '../data/video-meta.json';
+import youtubeIds from '../data/youtube-ids.json';
 
-/** 取得所有已發布的作品，依 order 由小到大排序 */
+/**
+ * 作品的影片：優先用 .md 裡的 video 欄位，沒有就查 src/data/youtube-ids.json（YouTube 不公開連結的影片 ID）。
+ * 都沒有就回傳 undefined（頁面只顯示封面圖）。
+ */
+export function getVideo(work: { id: string; data: { video?: { provider: 'local' | 'youtube' | 'vimeo'; id: string } } }) {
+  if (work.data.video) return work.data.video;
+  const id = (youtubeIds as Record<string, string>)[work.id];
+  return id ? { provider: 'youtube' as const, id } : undefined;
+}
+
+export function getYoutubeId(slug: string) {
+  return (youtubeIds as Record<string, string>)[slug] ?? '';
+}
+
+/** 分類的優先順序：主要 > 3D 商業 > 3D 個人 > MG 與剪輯 */
+export const CATEGORY_ORDER = ['main', 'commercial', 'personal', 'mg'] as const;
+export type Category = (typeof CATEGORY_ORDER)[number];
+
+export type Work = CollectionEntry<'works'>;
+
+/**
+ * 取得所有已發布的作品。排序：分類優先順序 → 年份由新到舊 → order 由小到大 → 檔名。
+ */
 export async function getWorks() {
   const all = await getCollection('works', ({ data }) => !data.draft);
-  return all.sort((a, b) => a.data.order - b.data.order);
+  return all.sort(
+    (a, b) =>
+      CATEGORY_ORDER.indexOf(a.data.category) - CATEGORY_ORDER.indexOf(b.data.category) ||
+      (parseInt(b.data.year) || 0) - (parseInt(a.data.year) || 0) ||
+      a.data.order - b.data.order ||
+      a.id.localeCompare(b.id),
+  );
+}
+
+/** 依「分類 → 年份」分組（已排序），給作品列表頁用 */
+export async function getWorksGrouped() {
+  const works = await getWorks();
+  return CATEGORY_ORDER.map((category) => {
+    const inCat = works.filter((w) => w.data.category === category);
+    const years = [...new Set(inCat.map((w) => w.data.year))].map((year) => ({
+      year,
+      works: inCat.filter((w) => w.data.year === year),
+    }));
+    return { category, years, count: inCat.length };
+  }).filter((g) => g.count > 0);
 }
 
 /** 目前作品之後的 n 件（到尾端會繞回開頭），給「Next Projects」用 */
 export function nextWorks<T extends { id: string }>(all: T[], currentId: string, n = 3): T[] {
   const i = all.findIndex((w) => w.id === currentId);
-  const others = all.filter((w) => w.id !== currentId);
-  if (i < 0) return others.slice(0, n);
+  if (i < 0) return all.slice(0, n);
   return [...all.slice(i + 1), ...all.slice(0, i)].slice(0, n);
+}
+
+/** 影片比例資訊（由 scripts/build-works.mjs 產生），沒有資料就當 16:9 */
+export function getVideoMeta(slug: string) {
+  const m = (videoMeta as Record<string, { aspect: string; ratio: number; dur: number; mb: number }>)[slug];
+  return m ?? { aspect: '16 / 9', ratio: 16 / 9, dur: 0, mb: 0 };
+}
+
+/** 所有出現過至少 minCount 次的 hashtag（不分大小寫去重，保留第一次出現的寫法） */
+export function collectTags(works: Work[], minCount = 2) {
+  const map = new Map<string, { label: string; count: number }>();
+  for (const w of works) {
+    for (const tag of w.data.tags) {
+      const k = tag.toLowerCase();
+      const cur = map.get(k);
+      map.set(k, { label: cur?.label ?? tag, count: (cur?.count ?? 0) + 1 });
+    }
+  }
+  return [...map.values()].filter((t) => t.count >= minCount).sort((a, b) => b.count - a.count);
 }

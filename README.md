@@ -24,18 +24,37 @@ src/
 ├─ views/               ← 各頁內容（中英共用）
 ├─ pages/               ← 路由：根目錄 = 中文，en/ = 英文
 ├─ components/ layouts/ styles/
-scripts/optimize-images.mjs   ← 原圖 → webp 壓縮腳本
+scripts/works-manifest.mjs    ← 要放上網站的作品清單
+scripts/build-works.mjs       ← 影片壓縮 + 封面 + 建立作品 .md
+scripts/optimize-images.mjs   ← 原圖 → webp 壓縮腳本（作品內頁的靜態圖）
+public/videos/                ← 壓縮後的網頁版影片
 ```
 
 ## 常見工作
 
-**新增 Showreel**：在 `src/data/showreels.ts` 的陣列加一筆（YouTube 或 Vimeo ID）。
+**作品怎麼排序**：分類依優先度「主要 → 3D 商業 → 3D 個人 → MG 與剪輯」，每個分類內再依年份由新到舊，同一年內看 `order`（小的在前）。
+
+**影片一律放 YouTube（不公開連結）**：保留你上傳的原始畫質，網站只內嵌播放器，點擊後才載入。
+原始影片檔不會進 git，也不會被腳本修改。
 
 **新增作品**：
-1. 複製 `src/content/works/core.md`，改檔名（檔名 = 網址，例如 `my-work.md` → `/works/my-work/`）。
-2. 修改 frontmatter：中英標題、分類、軟體、說明、`order`。
-3. 圖片先用腳本壓縮（見下），再把路徑填進 `cover` 與 `gallery`。
-4. 想暫時隱藏某個作品：加 `draft: true`；不要放在首頁：`featured: false`。
+1. 在 `scripts/works-manifest.mjs` 加一筆（slug、原始檔路徑、分類、年份、標題、hashtag）。
+2. 執行 `npm run build:works -- "<原始資料夾路徑>"`（需要 ffmpeg，可用環境變數 `FFMPEG` 指定路徑）。
+   它會量測影片比例、**直接從原檔擷取封面**到 `src/assets/works/<slug>/`、並建立 `src/content/works/<slug>.md`。
+   **已存在的 .md 與封面不會被覆蓋**，所以你補的內文不會被洗掉（要重擷取封面加 `--force`）。
+3. 把影片上傳到 YouTube（隱私設定選「不公開」，並允許嵌入），把網址填進 `YouTube上傳清單.csv`，
+   再執行 `npm run apply:youtube -- "<清單.csv>"`，網址會寫進 `src/data/youtube-ids.json`。
+   還沒填網址的作品，頁面會先只顯示封面。
+4. 打開 `src/content/works/<slug>.md` 補上內文：`subtitle`、`software`、`role`、`credits`、`description`（都可以先空著）。
+5. 暫時隱藏作品：`draft: true`；放到首頁：`featured: true`（目前只有「主要」作品在首頁）。
+
+**Hashtag**：在作品的 `tags: [金賓, JimBeam]` 填品牌或系列名，同標籤的作品可在作品頁一鍵篩選。
+
+**Showreel**：影片 ID 同樣填在 `src/data/youtube-ids.json`（鍵是 `showreel-3d-2025`、`showreel-2024`）。
+
+**自己託管影片（選用）**：`npm run build:works -- "<資料夾>" --encode` 會壓縮網頁版影片到 `public/videos/`，
+再在 `.md` 加 `video: { provider: local, id: <slug>.mp4 }`。但這會降畫質，且 GitHub Pages 單檔上限 100MB、整站建議 1GB，
+`public/videos/` 預設不進 git。
 
 **壓縮圖片**（原圖很大，請勿直接放進 repo）：
 在 `scripts/optimize-images.mjs` 的 `JOBS` 加入新圖的對應，然後執行
@@ -69,5 +88,5 @@ git push -u origin content/add-new-work   # 然後到 GitHub 開 Pull Request
 ## 注意
 
 - 字體（Jost、Noto Sans TC）從 Google Fonts 載入。
-- 影片採「點擊才載入」，使用 youtube-nocookie.com。
-- 沒有封面圖的作品，若有 YouTube 影片，卡片會自動用影片縮圖。
+- YouTube 影片採「點擊才載入」，使用 youtube-nocookie.com。
+- 作品封面是從原始影片擷取的截圖。

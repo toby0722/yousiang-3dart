@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { ui, type Lang } from '../i18n/ui';
 import { localePath } from '../i18n/utils';
+import { getVideo } from '../lib/works';
 
 interface Props {
   work: CollectionEntry<'works'>;
@@ -12,13 +13,17 @@ const { work, lang } = Astro.props;
 const { data } = work;
 const t = ui[lang];
 const href = localePath(lang, `/works/${work.id}/`);
-const ytThumb =
-  data.video?.provider === 'youtube' ? `https://i.ytimg.com/vi/${data.video.id}/hqdefault.jpg` : '';
+const video = getVideo(work);
+const ytThumb = video?.provider === 'youtube' ? `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg` : '';
 ---
 
-<a class="card reveal" href={href} data-category={data.category}>
+<a
+  class="card reveal"
+  href={href}
+  data-category={data.category}
+  data-tags={data.tags.map((x) => x.toLowerCase()).join('|')}
+>
   <div class="card-media">
-    <span class="card-badge">{t.categories[data.category]}</span>
     {
       data.cover ? (
         <Image
@@ -34,9 +39,23 @@ const ytThumb =
         <div class="no-cover">{data.title[lang]}</div>
       )
     }
+    {
+      video && (
+        <span class="card-play" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#fff">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        </span>
+      )
+    }
   </div>
   <div class="card-body">
     <h3 class="card-title">{data.title[lang]}</h3>
     <span class="card-meta">{data.year}</span>
   </div>
+  {
+    data.tags.length > 0 && (
+      <p class="card-tags">{data.tags.map((x) => `#${x}`).join(' ')}</p>
+    )
+  }
 </a>

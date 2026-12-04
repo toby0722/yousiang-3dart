@@ -355,9 +355,12 @@ button {
 }
 
 /* ───────── Video embed ───────── */
+[hidden] {
+  display: none !important;
+}
 .video {
   position: relative;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: var(--ar, 16 / 9);
   background: var(--bg-elev);
   border-radius: var(--radius);
   overflow: hidden;
@@ -637,6 +640,9 @@ button {
   color: var(--muted);
   margin-bottom: clamp(24px, 4vw, 44px);
 }
+.hero-media {
+  margin-top: clamp(20px, 3vw, 36px);
+}
 .hero-media img {
   width: 100%;
   border-radius: var(--radius);
@@ -721,6 +727,110 @@ button {
 }
 .contact-block li + li {
   margin-top: 4px;
+}
+
+/* ───────── Local video / portrait ───────── */
+.video video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+/* 直式或方形影片：限制高度，並置中，避免整頁被一支影片撐爆 */
+.video.fit-height,
+.hero-cover.fit-height {
+  width: min(100%, calc(min(82vh, 900px) * var(--ar-num, 0.5625)));
+  margin-inline: auto;
+}
+.video-caption {
+  margin-top: 10px;
+}
+.video.is-soon img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+}
+.soon-badge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 8px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: rgba(15, 15, 15, 0.6);
+  backdrop-filter: blur(6px);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.card-media img {
+  object-position: 50% 35%;
+}
+.card-play {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 1;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(15, 15, 15, 0.6);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+.card-tags {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+/* ───────── Works list: category → year ───────── */
+.filters-tags {
+  margin-top: -10px;
+}
+.filters-tags button {
+  font-size: 0.85rem;
+}
+.cat-section + .cat-section {
+  margin-top: clamp(56px, 8vw, 110px);
+}
+.cat-title {
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  line-height: 1.2;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.year-group {
+  margin-top: clamp(24px, 3.5vw, 40px);
+}
+.year-title {
+  font-weight: 400;
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-bottom: clamp(24px, 4vw, 40px);
+  color: var(--muted);
+}
+.tag-list a:hover {
+  color: #fff;
 }
 
 /* ───────── Reveal on scroll (only when JS is on) ───────── */

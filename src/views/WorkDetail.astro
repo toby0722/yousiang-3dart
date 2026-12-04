@@ -1,12 +1,12 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import VideoEmbed from '../components/VideoEmbed.astro';
 import WorkCard from '../components/WorkCard.astro';
 import { ui, type Lang } from '../i18n/ui';
 import { localePath, paragraphs } from '../i18n/utils';
-import { getWorks, nextWorks } from '../lib/works';
+import { getVideo, getVideoMeta, getWorks, nextWorks } from '../lib/works';
 
 interface Props {
   work: CollectionEntry<'works'>;
@@ -16,6 +16,19 @@ const { work, lang } = Astro.props;
 const { data } = work;
 const t = ui[lang];
 const next = nextWorks(await getWorks(), work.id, 3);
+const video = getVideo(work);
+const meta = getVideoMeta(work.id);
+const poster = data.cover ? (await getImage({ src: data.cover, width: 1600 })).src : undefined;
+
+// 以下欄位都是選填；沒填就不顯示該列
+const facts = [
+  { label: t.detail.category, value: t.categories[data.category] },
+  { label: t.detail.year, value: data.year },
+  data.software.length > 0 && { label: t.detail.software, value: data.software.join(', ') },
+  data.role && { label: t.detail.role, value: data.role[lang] },
+  data.credits && { label: t.detail.credits, value: data.credits[lang] },
+].filter(Boolean) as { label: string; value: string }[];
+const info = data.description ? paragraphs(data.description[lang]) : [];
 ---
 
 <Base
@@ -23,24 +36,40 @@ const next = nextWorks(await getWorks(), work.id, 3);
   path={`/works/${work.id}/`}
   active="works"
   title={data.title[lang]}
-  description={data.subtitle[lang]}
+  description={data.subtitle?.[lang]}
 >
   <article class="container page-top">
     <h1 class="display detail-title">{data.title[lang]}</h1>
-    <p class="detail-sub">{data.subtitle[lang]}</p>
+    {data.subtitle && <p class="detail-sub">{data.subtitle[lang]}</p>}
+    {
+      data.tags.length > 0 && (
+        <ul class="tag-list">
+          {data.tags.map((x) => (
+            <li>
+              <a href={`${localePath(lang, '/works/')}?tag=${encodeURIComponent(x)}`}>#{x}</a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
 
     <div class="hero-media">
       {
-        data.video ? (
+        video ? (
           <VideoEmbed
-            provider={data.video.provider}
-            id={data.video.id}
+            provider={video.provider}
+            id={video.id}
             title={data.title[lang]}
             playLabel={t.detail.watch}
+            poster={poster}
+            aspect={meta.aspect}
+            ratio={meta.ratio}
           />
         ) : (
           data.cover && (
-            <Image src={data.cover} alt={data.title[lang]} widths={[800, 1400, 2400]} sizes="100vw" loading="eager" />
+            <div class:list={['hero-cover', { 'fit-height': meta.ratio < 1.2 }]} style={`--ar-num:${meta.ratio}`}>
+              <Image src={data.cover} alt={data.title[lang]} widths={[800, 1400, 2400]} sizes="(min-width: 900px) 70vw, 100vw" loading="eager" />
+            </div>
           )
         )
       }
@@ -48,33 +77,27 @@ const next = nextWorks(await getWorks(), work.id, 3);
 
     <div class="detail-meta">
       <dl>
-        <div>
-          <dt>{t.detail.project}</dt>
-          <dd>{data.title[lang]}</dd>
-        </div>
-        <div>
-          <dt>{t.detail.software}</dt>
-          <dd>{data.software.join(', ')}</dd>
-        </div>
-        <div>
-          <dt>{t.detail.role}</dt>
-          <dd>{data.role[lang]}</dd>
-        </div>
-        <div>
-          <dt>{t.detail.year}</dt>
-          <dd>{data.year}</dd>
-        </div>
-        <div>
-          <dt>{t.detail.credits}</dt>
-          <dd>{data.credits[lang]}</dd>
-        </div>
+        {
+          facts.map((f) => (
+            <div>
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))
+        }
       </dl>
-      <div>
-        <p class="eyebrow" style="margin-bottom:12px">{t.detail.info}</p>
-        <div class="detail-info">
-          {paragraphs(data.description[lang]).map((p) => <p>{p}</p>)}
-        </div>
-      </div>
+      {
+        info.length > 0 && (
+          <div>
+            <p class="eyebrow" style="margin-bottom:12px">{t.detail.info}</p>
+            <div class="detail-info">
+              {info.map((p) => (
+                <p>{p}</p>
+              ))}
+            </div>
+          </div>
+        )
+      }
     </div>
 
     {
@@ -84,7 +107,7 @@ const next = nextWorks(await getWorks(), work.id, 3);
             <Image
               class="reveal"
               src={img}
-              alt={`${data.title[lang]}`}
+              alt={data.title[lang]}
               widths={[800, 1400, 2400]}
               sizes="(min-width: 1400px) 1320px, 100vw"
               loading="lazy"

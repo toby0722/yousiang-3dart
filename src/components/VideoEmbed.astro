@@ -1,36 +1,52 @@
 ---
-// 點擊才載入 iframe：頁面載入快，也不會一進頁面就向 YouTube 發送追蹤。
+// 本機影片（public/videos）：直接用 <video> 播放，點進頁面就能看。
+// YouTube / Vimeo：點擊才載入 iframe，頁面載入快，也不會一進頁面就向外部發送追蹤。
 interface Props {
-  provider: 'youtube' | 'vimeo';
+  provider: 'local' | 'youtube' | 'vimeo';
   id: string;
   title: string;
   playLabel: string;
+  poster?: string;
+  /** CSS aspect-ratio 寫法，例如 "1080 / 1920" */
+  aspect?: string;
+  /** 寬 / 高，例如 0.5625；小於 1.2 的視為直式或方形，會限制高度避免超出螢幕 */
+  ratio?: number;
 }
-const { provider, id, title, playLabel } = Astro.props;
+const { provider, id, title, playLabel, poster, aspect = '16 / 9', ratio = 16 / 9 } = Astro.props;
+
+const base = import.meta.env.BASE_URL;
+const localSrc = `${base}videos/${id}`;
 const embed =
   provider === 'youtube'
     ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`
     : `https://player.vimeo.com/video/${id}?autoplay=1`;
-const poster = provider === 'youtube' ? `https://i.ytimg.com/vi/${id}/maxresdefault.jpg` : '';
-const posterFallback = provider === 'youtube' ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : '';
+const ytPoster = provider === 'youtube' ? `https://i.ytimg.com/vi/${id}/maxresdefault.jpg` : '';
+const ytFallback = provider === 'youtube' ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : '';
+const tall = ratio < 1.2;
 ---
 
-<div class="video" data-embed={embed} data-title={title}>
-  <button class="video-poster" type="button" aria-label={`${playLabel}: ${title}`}>
-    {
-      poster && (
-        <img
-          src={poster}
-          alt=""
-          loading="lazy"
-          onerror={`this.onerror=null;this.src='${posterFallback}'`}
-        />
-      )
-    }
-    <span class="play" aria-hidden="true">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"></path></svg>
-    </span>
-  </button>
+<div
+  class:list={['video', { 'fit-height': tall }]}
+  style={`--ar:${aspect};--ar-num:${ratio}`}
+  data-embed={provider === 'local' ? undefined : embed}
+  data-title={title}
+>
+  {
+    provider === 'local' ? (
+      <video controls playsinline preload="metadata" poster={poster} src={localSrc} aria-label={title}></video>
+    ) : (
+      <button class="video-poster" type="button" aria-label={`${playLabel}: ${title}`}>
+        {ytPoster && (
+          <img src={ytPoster} alt="" loading="lazy" onerror={`this.onerror=null;this.src='${ytFallback}'`} />
+        )}
+        <span class="play" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        </span>
+      </button>
+    )
+  }
 </div>
 
 <script>

@@ -1,28 +1,43 @@
 ---
+import { Image, getImage } from 'astro:assets';
 import VideoEmbed from './VideoEmbed.astro';
 import { ui, type Lang } from '../i18n/ui';
 import { showreels } from '../data/showreels';
+import { getVideoMeta } from '../lib/works';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const t = ui[lang];
+
+const items = showreels.map((r) => ({ ...r, meta: getVideoMeta(r.slug) }));
 ---
 
-{
-  showreels.length > 0 ? (
-    <div class="showreel-grid">
-      {showreels.map((r) => (
-        <div class="reveal">
-          <VideoEmbed provider={r.provider} id={r.id} title={r.title[lang]} playLabel={t.showreel.play} />
-          <p class="eyebrow" style="margin-top:10px">{r.title[lang]}</p>
-        </div>
-      ))}
-    </div>
-  ) : (
-    <div class="video reveal">
-      <div class="video-empty">{t.showreel.empty}</div>
-    </div>
-  )
-}
+<div class="showreel-grid">
+  {
+    items.map((r) => (
+      <div class="reveal">
+        {r.id ? (
+          <VideoEmbed
+            provider="youtube"
+            id={r.id}
+            title={r.title[lang]}
+            playLabel={t.showreel.play}
+            aspect={r.meta.aspect}
+            ratio={r.meta.ratio}
+          />
+        ) : (
+          <div
+            class:list={['video', 'is-soon', { 'fit-height': r.meta.ratio < 1.2 }]}
+            style={`--ar:${r.meta.aspect};--ar-num:${r.meta.ratio}`}
+          >
+            <Image src={r.poster} alt="" widths={[800, 1400]} sizes="100vw" />
+            <span class="soon-badge">{t.showreel.empty}</span>
+          </div>
+        )}
+        <p class="eyebrow video-caption">{r.title[lang]}</p>
+      </div>
+    ))
+  }
+</div>

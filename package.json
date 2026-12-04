@@ -9,6 +9,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "build:works": "node scripts/build-works.mjs",
+    "apply:youtube": "node scripts/apply-youtube.mjs",
     "astro": "astro"
   },
   "dependencies": {

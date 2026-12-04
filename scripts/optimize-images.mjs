@@ -27,12 +27,6 @@ const JOBS = [
     `作品集圖檔/PTSD/0${i}.jpeg`,
     `works/ptsd/0${i}.webp`,
   ]),
-  ...[1, 2, 3, 4, 5, 6].map((i) => [
-    `作品集圖檔/Unreal/0${i}.png`,
-    `works/mid-night/0${i}.webp`,
-  ]),
-  ['作品集圖檔/Unreal/HighresScreenshot00002.png', 'works/mid-night/07.webp'],
-  ['作品集圖檔/破壞劍/01.png', 'works/buster-sword/01.webp'],
 ];
 
 const outRoot = new URL('../src/assets/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');

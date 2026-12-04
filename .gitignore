@@ -34,3 +34,6 @@ Thumbs.db
 
 # Claude Code worktrees
 .claude/worktrees/
+
+# 本機託管影片的選用目錄（預設用 YouTube，不放這裡）
+public/videos/
