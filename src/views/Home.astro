@@ -50,6 +50,7 @@ const featured = (await getWorks()).filter((w) => w.data.featured).slice(0, 6);
     </a>
   </section>
 
+  <div class="after-hero">
   <section class="section container" id="showreel">
     <h2 class="h-section reveal" style="margin-bottom:clamp(24px,4vw,48px)">{t.home.showreel}</h2>
     <ShowreelBlock lang={lang} />
@@ -64,7 +65,7 @@ const featured = (await getWorks()).filter((w) => w.data.featured).slice(0, 6);
       {featured.map((w) => <WorkCard work={w} lang={lang} />)}
     </div>
   </section>
-
+  </div>
 </Base>
 
 <script>

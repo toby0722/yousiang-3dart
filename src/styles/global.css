@@ -266,13 +266,21 @@ button {
 
 /* ───────── Hero ───────── */
 .hero {
-  position: relative;
   min-height: max(100svh, 560px);
   display: grid;
   place-items: center;
   text-align: center;
   isolation: isolate;
   overflow: hidden;
+  /* 往下捲時 hero 固定不動，後面的內容從下方蓋上來 */
+  position: sticky;
+  top: 0;
+  z-index: 0;
+}
+.after-hero {
+  position: relative;
+  z-index: 1;
+  background: var(--bg);
 }
 .hero-videos {
   position: absolute;
@@ -553,7 +561,7 @@ button {
 /* ───────── About ───────── */
 .about-layout {
   display: grid;
-  grid-template-columns: minmax(280px, 5fr) 7fr;
+  grid-template-columns: minmax(240px, 4fr) 8fr;
   gap: clamp(32px, 6vw, 96px);
   align-items: start;
 }
@@ -563,13 +571,14 @@ button {
   }
 }
 .about-portrait {
+  max-width: 380px;
   position: sticky;
   top: calc(var(--header-h) + 24px);
 }
 @media (max-width: 900px) {
   .about-portrait {
     position: static;
-    max-width: 420px;
+    max-width: 300px;
   }
 }
 .about-portrait img {
@@ -731,57 +740,58 @@ button {
   margin-top: 18px;
   max-width: 18em;
 }
-.contact-mail {
+.contact-grid {
   display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: end;
-  gap: 8px 24px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: clamp(16px, 2.5vw, 32px);
   margin-top: clamp(40px, 7vw, 90px);
-  padding-block: clamp(24px, 4vw, 44px);
-  border-block: 1px solid var(--line);
-  transition: background 0.3s, color 0.3s, padding 0.3s;
 }
-.contact-mail .eyebrow {
-  grid-column: 1 / -1;
+.contact-item {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  height: 100%;
+  padding: clamp(24px, 3vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  transition: background 0.4s var(--ease), color 0.4s var(--ease), border-color 0.4s var(--ease);
 }
-.contact-mail-addr {
-  font-size: clamp(1.4rem, 5vw, 4rem);
+.contact-icon {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  transition: border-color 0.4s var(--ease), background 0.4s var(--ease);
+}
+.contact-value {
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
   font-weight: 400;
-  line-height: 1.1;
   overflow-wrap: anywhere;
 }
-.contact-mail-arrow {
-  font-size: clamp(1.6rem, 4vw, 3rem);
-  line-height: 1;
-  transition: transform 0.3s;
+.contact-go {
+  position: absolute;
+  top: clamp(20px, 2.5vw, 32px);
+  right: clamp(20px, 2.5vw, 32px);
+  font-size: 1.4rem;
+  transition: transform 0.3s var(--ease);
 }
-.contact-mail:hover {
+.contact-item:hover {
   background: #fff;
-  color: #000;
-  padding-inline: clamp(16px, 3vw, 36px);
+  color: #0f0f0f;
+  border-color: #fff;
 }
-.contact-mail:hover .eyebrow {
-  color: #444;
+.contact-item:hover .eyebrow {
+  color: #555;
 }
-.contact-mail:hover .contact-mail-arrow {
+.contact-item:hover .contact-icon {
+  border-color: #0f0f0f;
+}
+.contact-item:hover .contact-go {
   transform: translate(4px, -4px);
-}
-.contact-links {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 0 clamp(24px, 4vw, 56px);
-  margin-top: 0;
-}
-.contact-links a {
-  display: flex;
-  justify-content: space-between;
-  padding-block: 20px;
-  border-bottom: 1px solid var(--line);
-  font-size: 1.1rem;
-  transition: padding 0.25s;
-}
-.contact-links a:hover {
-  padding-inline: 10px;
 }
 
 /* ───────── Local video / portrait ───────── */

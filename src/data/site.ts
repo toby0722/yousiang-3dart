@@ -13,7 +13,7 @@ export const site = {
   } as Bi,
   email: 'toby0722920@gmail.com',
   // 社群連結：有就填，沒有就留空陣列。例：{ label: 'YouTube', url: 'https://youtube.com/@xxx' }
-  socials: [] as { label: string; url: string }[],
+  socials: [{ label: 'Instagram', handle: '@paidaxing0722', url: 'https://www.instagram.com/paidaxing0722/' }] as { label: string; handle?: string; url: string }[],
   // 履歷 PDF 連結（履歷內含電話與地址，建議放去識別化版本再填）。空字串 = 不顯示。
   cv: '',
 };
