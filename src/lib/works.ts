@@ -74,6 +74,13 @@ export const SUBDIVIDE: Record<Category, 'none' | 'brand' | 'year'> = {
   personal: 'year',
 };
 
+/** 品牌標籤的顯示順序（不分大小寫）。沒列在這裡的品牌排在後面，依最新年份；沒有標籤的「其他」永遠最後。 */
+export const BRAND_ORDER = ['felifun', 'minus196', 'jimbeam', 'auchentoshan', 'kakubin', 'horoyoi'];
+const brandRank = (tag: string) => {
+  const i = BRAND_ORDER.indexOf(tag.toLowerCase());
+  return i < 0 ? BRAND_ORDER.length : i;
+};
+
 /**
  * 依「分類 → 細分」分組，給作品列表頁用。每個分區 key 為空字串 = 不顯示標題。
  *   brand：品牌標籤 = tags 的第一個，沒有的歸在最後的「其他」（key 為 '__none'）；分區依最新年份由新到舊。
@@ -92,7 +99,12 @@ export async function getWorksGrouped() {
     }
     const sections = [...map.entries()]
       .map(([key, list]) => ({ key, works: list, newest: Math.max(...list.map((w) => parseInt(w.data.year) || 0)) }))
-      .sort((a, b) => Number(a.key === '__none') - Number(b.key === '__none') || b.newest - a.newest);
+      .sort(
+        (a, b) =>
+          Number(a.key === '__none') - Number(b.key === '__none') ||
+          (mode === 'brand' ? brandRank(a.key) - brandRank(b.key) : 0) ||
+          b.newest - a.newest,
+      );
     return { category, mode, sections, count: inCat.length };
   }).filter((g) => g.count > 0);
 }

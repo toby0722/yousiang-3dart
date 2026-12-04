@@ -403,6 +403,16 @@ button {
   display: grid;
   gap: 28px;
 }
+@media (min-width: 760px) {
+  .showreel-grid.is-side {
+    grid-template-columns: var(--cols);
+    align-items: start;
+  }
+  /* 並排時直式影片佔滿自己那一欄，不再另外限制寬度 */
+  .showreel-grid.is-side .video.fit-height {
+    width: 100%;
+  }
+}
 
 /* ───────── Works grid / cards ───────── */
 .section-head {
@@ -838,5 +848,42 @@ button {
   .card-media img,
   .video-poster img {
     transition: none;
+  }
+}
+
+/* ───────── 頁面轉場（瀏覽器的跨頁 View Transitions）─────────
+   頁首固定不動；下方內容舊頁淡出上移、新頁淡入上浮。
+   不支援的瀏覽器（目前部分 Firefox）會直接換頁，功能不受影響。 */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  .site-header {
+    view-transition-name: site-header;
+  }
+  /* 頁首不做任何動畫：只顯示新頁的頁首（目前所在頁的底線瞬間換位） */
+  ::view-transition-old(site-header) {
+    display: none;
+  }
+  ::view-transition-new(site-header) {
+    animation: none;
+  }
+  ::view-transition-old(root) {
+    animation: vt-out 0.28s var(--ease) both;
+  }
+  ::view-transition-new(root) {
+    animation: vt-in 0.55s var(--ease) 0.1s both;
+  }
+  @keyframes vt-out {
+    to {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+  }
+  @keyframes vt-in {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
   }
 }

@@ -22,7 +22,6 @@ const BRANDS = [
   { tag: 'Felifun', match: /^Felifun/i, aliases: [] },
   { tag: 'Kakubin', match: /^Kakubin/i, aliases: ['角瓶'] },
   { tag: 'Horoyoi', match: /^Horoyoi/i, aliases: ['聯名餐點'] },
-  { tag: '碩方科技', match: /^碩方科技/, aliases: [] },
 ];
 const ANIM = '動畫';
 

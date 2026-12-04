@@ -60,6 +60,11 @@ public/videos/                ← 壓縮後的網頁版影片
 **品牌分組與排序**：`npm run sort:works`（先加 `--dry` 可預覽）。
 標題開頭是品牌名（`JimBeam活動回顧｜…`）的作品，會自動把品牌 Tag 放在第一個，並在同一「分類＋年份」內排在一起；
 標題含「動畫」的排前面。新增品牌：在 `scripts/sort-works.mjs` 的 `BRANDS` 加一筆。新增或改標題後記得再跑一次。
+商業作品頁的品牌標籤順序（Felifun → Minus196 → JimBeam → Auchentoshan → Kakubin → Horoyoi → 其他品牌 → 其他）
+寫在 `src/lib/works.ts` 的 `BRAND_ORDER`，要調整順序改那裡。
+
+**頁面轉場**：用瀏覽器內建的跨頁 View Transitions（`global.css` 最底下）。頁首固定不動，內容淡出淡入；
+開啟「減少動態」或瀏覽器不支援時會直接換頁。
 
 **Hashtag**：在作品的 `tags: [金賓, JimBeam]` 填品牌或系列名，同標籤的作品可在作品頁一鍵篩選。
 

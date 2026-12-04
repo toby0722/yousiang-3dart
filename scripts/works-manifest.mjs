@@ -68,7 +68,7 @@ export const works = [
   { slug: 'kickoff-waku', file: 'MG和剪輯相關/2025/0719_聯名餐點Kic-off_story_WAKU_Final.mp4', category: 'commercial', year: '2025', title: t('聯名餐點 Kick-off Story WAKU'), tags: ['聯名餐點'] },
   { slug: 'kickoff-cafe-well', file: 'MG和剪輯相關/2025/0719_聯名餐點Kic-off_story_咖啡井_Final.mp4', category: 'commercial', year: '2025', title: t('聯名餐點 Kick-off Story 咖啡井', 'Collab Meal Kick-off Story, Coffee Well'), tags: ['聯名餐點'] },
 
-  { slug: 'voxel-outro', file: 'MG和剪輯相關/2024/Voxel_Outro_Final_FHD.mp4', category: 'personal', year: '2024', title: t('Voxel Outro') },
+  { slug: 'voxel-outro', file: 'MG和剪輯相關/2024/Voxel_Outro_Final_FHD.mp4', category: 'commercial', year: '2024', title: t('Voxel Outro') },
   { slug: 'dream-forest-logo', file: 'MG和剪輯相關/2024/夢森Logo_主視覺_Final_v.3.mp4', category: 'personal', year: '2024', title: t('夢森 Logo 主視覺', 'Dream Forest Logo Key Visual') },
 
   // 同一個作品的多個版本：file = 擷取封面用的影片；variants = 每個版本的 YouTube 鍵與原始檔（依序）

@@ -4,6 +4,8 @@ import type { Bi } from '../i18n/ui';
 export const site = {
   name: 'YouSiang_3DArt',
   fullName: { zh: '陳宥翔', en: 'Chen You Siang' } as Bi,
+  // 首頁最上面的大標題（中英文共用）
+  heroName: 'YouSiang,Chen',
   title: { zh: '3D Artist · 動畫導演', en: '3D Artist · Animation Director' } as Bi,
   description: {
     zh: 'YouSiang_3DArt｜陳宥翔的 3D 動畫、虛擬製片與影像作品集。',
@@ -17,20 +19,14 @@ export const site = {
 };
 
 // 經歷時間軸：由舊到新、由左到右（手機版由上到下）。
-// period = 時間軸上方的大字；title = 標題；text = 一行說明；icon = cap / video / film / cube / briefcase
+// period = 時間軸上方的大字；title = 標題；text = 一行說明；icon = cap / video / film / cube / briefcase / monitor
 export type CareerItem = {
   period: Bi;
   title: Bi;
   text: Bi;
-  icon: 'cap' | 'video' | 'film' | 'cube' | 'briefcase';
+  icon: 'cap' | 'video' | 'film' | 'cube' | 'briefcase' | 'monitor';
 };
 export const career: CareerItem[] = [
-  {
-    period: { zh: '學歷', en: 'Education' },
-    title: { zh: '國立虎尾科技大學', en: 'National Formosa University' },
-    text: { zh: '多媒體設計系', en: 'B.A. Multimedia Design' },
-    icon: 'cap',
-  },
   {
     period: { zh: '2021 – 2022', en: '2021 – 2022' },
     title: { zh: '獨立接案', en: 'Freelance' },
@@ -53,10 +49,22 @@ export const career: CareerItem[] = [
     icon: 'cube',
   },
   {
+    period: { zh: '2024.06', en: 'Jun 2024' },
+    title: { zh: '畢業於國立虎尾科技大學', en: 'Graduated from National Formosa University' },
+    text: { zh: '多媒體設計系', en: 'B.A. Multimedia Design' },
+    icon: 'cap',
+  },
+  {
     period: { zh: '2024.07 – 2024.08', en: 'Jul – Aug 2024' },
     title: { zh: '暑期實習', en: 'Summer Internship' },
     text: { zh: '夢想動畫｜商案動畫、電影片頭', en: 'Dream Animation, commercial animation & film titles' },
     icon: 'briefcase',
+  },
+  {
+    period: { zh: '2025.02 – 現在', en: 'Feb 2025 – Present' },
+    title: { zh: 'Felifun / 無用設計', en: 'Felifun / 無用設計' },
+    text: { zh: '3D Artist', en: '3D Artist' },
+    icon: 'monitor',
   },
 ];
 
