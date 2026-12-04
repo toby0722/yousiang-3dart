@@ -12,9 +12,9 @@ export const works = [
   // ── 主要 ─────────────────────────────
   { slug: 'core', file: '主要/Core_Final_4K_0418_v.2.mp4', category: 'main', year: '2024', order: 1, title: t('Core'), cover: false },
   { slug: 'ptsd', file: '主要/PTSD_Final.mp4', category: 'main', year: '2024', order: 2, title: t('PTSD'), cover: false },
-  { slug: 'brand-showreel-2025', file: 'MG和剪輯相關/2025/2025_品牌Showreel_Final_v.3.mov', category: 'main', year: '2025', title: t('Felifun_2025showreel_原創review') },
+  { slug: 'brand-showreel-2025', file: 'MG和剪輯相關/2025/2025_品牌Showreel_Final_v.3.mov', category: 'commercial', year: '2025', title: t('Felifun_2025showreel_原創review') },
   // 沒有原始檔：只有 Vimeo 連結，封面取自 Vimeo（見 README）
-  { slug: 'showreel-2025-sponsor', file: null, category: 'main', year: '2025', title: t('Felifun_2025showreel_贊助review#國語作業簿'), cover: false },
+  { slug: 'showreel-2025-sponsor', file: null, category: 'commercial', year: '2025', title: t('Felifun_2025showreel_贊助review#國語作業簿'), cover: false },
 
   // ── 3D 商業作品 ───────────────────────
   { slug: 'halloween-cg-196', file: '3D商案作品/2026/-196_Halloween CG_Final_v.3.mov', category: 'commercial', year: '2026', title: t('-196 Halloween CG'), tags: ['196'] },

@@ -20,7 +20,13 @@ if (!file) {
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const IDS_FILE = join(ROOT, 'src/data/youtube-ids.json');
 const ids = JSON.parse(readFileSync(IDS_FILE, 'utf8'));
-const labelToCategory = Object.fromEntries(Object.entries(CATEGORY_LABEL).map(([k, v]) => [v, k]));
+const labelToCategory = {
+  ...Object.fromEntries(Object.entries(CATEGORY_LABEL).map(([k, v]) => [v, k])),
+  // 舊版表單的分類名稱也接受
+  '3D商業作品': 'commercial',
+  '3D個人作品': 'personal',
+  'MG和剪輯': 'mg',
+};
 
 const wb = new ExcelJS.Workbook();
 await wb.xlsx.readFile(file);

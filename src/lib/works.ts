@@ -64,16 +64,24 @@ export async function getWorks() {
   );
 }
 
-/** 依「分類 → 年份」分組（已排序），給作品列表頁用 */
+/**
+ * 依「分類 → 品牌標籤」分組，給作品列表頁用。
+ * 標籤 = 作品 tags 的第一個（品牌 Tag）；沒有標籤的歸在最後的「其他」（tag 為空字串）。
+ * 標籤群組依「最新一件作品的年份」由新到舊排列；群組內沿用 getWorks 的排序（年份新到舊 → order）。
+ */
 export async function getWorksGrouped() {
   const works = await getWorks();
   return CATEGORY_ORDER.map((category) => {
     const inCat = works.filter((w) => w.data.category === category);
-    const years = [...new Set(inCat.map((w) => w.data.year))].map((year) => ({
-      year,
-      works: inCat.filter((w) => w.data.year === year),
-    }));
-    return { category, years, count: inCat.length };
+    const map = new Map<string, Work[]>();
+    for (const w of inCat) {
+      const tag = w.data.tags[0] ?? '';
+      map.set(tag, [...(map.get(tag) ?? []), w]);
+    }
+    const tagGroups = [...map.entries()]
+      .map(([tag, list]) => ({ tag, works: list, newest: Math.max(...list.map((w) => parseInt(w.data.year) || 0)) }))
+      .sort((a, b) => Number(a.tag === '') - Number(b.tag === '') || b.newest - a.newest);
+    return { category, tagGroups, count: inCat.length };
   }).filter((g) => g.count > 0);
 }
 

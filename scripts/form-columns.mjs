@@ -1,9 +1,9 @@
 // 「網站作品表單.xlsx」的欄位定義，make-form 與 import-form 共用。
 export const CATEGORY_LABEL = {
   main: '主要',
-  commercial: '3D商業作品',
-  personal: '3D個人作品',
-  mg: 'MG和剪輯',
+  commercial: '商業作品',
+  personal: '個人作品',
+  mg: 'MG剪輯',
 };
 export const SHOWREEL_LABEL = 'Showreel';
 

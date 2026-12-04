@@ -26,6 +26,7 @@ export const ui = {
       title: '作品',
       all: '全部',
       empty: '這個分類目前沒有作品',
+      other: '其他',
     },
     detail: {
       category: '分類',
@@ -48,9 +49,9 @@ export const ui = {
     },
     categories: {
       main: '主要作品',
-      commercial: '3D 商業作品',
-      personal: '3D 個人作品',
-      mg: 'MG 與剪輯',
+      commercial: '商業作品',
+      personal: '個人作品',
+      mg: 'MG 剪輯',
     },
     notFound: { title: '找不到頁面', back: '回到首頁' },
   },
@@ -78,6 +79,7 @@ export const ui = {
       title: 'Works',
       all: 'All Works',
       empty: 'No works in this category yet',
+      other: 'Other',
     },
     detail: {
       category: 'Category',
@@ -100,8 +102,8 @@ export const ui = {
     },
     categories: {
       main: 'Featured',
-      commercial: '3D Commercial',
-      personal: '3D Personal',
+      commercial: 'Commercial',
+      personal: 'Personal',
       mg: 'MG & Editing',
     },
     notFound: { title: 'Page not found', back: 'Back to home' },

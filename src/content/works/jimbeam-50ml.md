@@ -7,5 +7,5 @@ year: "2025"
 tags:
   - JimBeam
 cover: ../../assets/works/jimbeam-50ml/cover.webp
-order: 4
+order: 6
 ---

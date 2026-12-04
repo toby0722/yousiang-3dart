@@ -44,11 +44,11 @@ const tags = collectTags(await getWorks(), 2);
         groups.map((g) => (
           <section class="cat-section" data-cat={g.category} aria-labelledby={`cat-${g.category}`}>
             <h2 class="cat-title" id={`cat-${g.category}`}>{t.categories[g.category]}</h2>
-            {g.years.map((y) => (
+            {g.tagGroups.map((tg) => (
               <div class="year-group">
-                <h3 class="year-title">{y.year}</h3>
+                {(tg.tag || g.tagGroups.length > 1) && <h3 class="year-title">{tg.tag ? `#${tg.tag}` : t.works.other}</h3>}
                 <div class="grid">
-                  {y.works.map((w) => (
+                  {tg.works.map((w) => (
                     <WorkCard work={w} lang={lang} />
                   ))}
                 </div>
