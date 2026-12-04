@@ -1,8 +1,11 @@
 ---
-title: {"zh":"Minecraft Animation《CURSE》","en":"Minecraft Animation《CURSE》"}
+title:
+  zh: Minecraft Animation|《CURSE》
+  en: Minecraft Animation《CURSE》
 category: personal
-year: "2024"
-tags: ["Minecraft"]
+year: "2019"
+tags:
+  - Minecraft
 cover: ../../assets/works/curse/cover.webp
-order: 100
+order: 1
 ---

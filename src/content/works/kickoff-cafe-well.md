@@ -1,8 +1,11 @@
 ---
-title: {"zh":"聯名餐點 Kick-off Story 咖啡井","en":"Collab Meal Kick-off Story, Coffee Well"}
+title:
+  zh: Horoyoi平面動態動畫|聯名餐點 咖啡井
+  en: Horoyoi平面動態動畫|聯名餐點 咖啡井
 category: mg
 year: "2025"
-tags: ["聯名餐點"]
+tags:
+  - Horoyoi
 cover: ../../assets/works/kickoff-cafe-well/cover.webp
-order: 100
+order: 3
 ---

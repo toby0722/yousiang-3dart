@@ -29,14 +29,25 @@ export const COLS = [
   { key: 'draft', header: '不要上線（是／否）', width: 14 },
 ];
 
-/** 從各種 YouTube 網址取出 11 碼影片 ID；空字串回傳 ''；無法辨識回傳 null */
+/**
+ * 從 YouTube 或 Vimeo 網址取出影片參照，寫進 youtube-ids.json：
+ *   YouTube → 11 碼 ID；Vimeo → "vimeo:數字"；空字串回傳 ''；無法辨識回傳 null
+ */
 export function youtubeIdFromUrl(u) {
   const s = (u ?? '').trim();
   if (!s) return '';
+  const vm = s.match(/vimeo\.com\/(?:video\/|channels\/[\w-]+\/|groups\/[\w-]+\/videos\/)?(\d+)/);
+  if (vm) return `vimeo:${vm[1]}`;
   const m =
     s.match(/youtu\.be\/([\w-]{11})/) ||
     s.match(/[?&]v=([\w-]{11})/) ||
     s.match(/youtube\.com\/(?:shorts|embed|live)\/([\w-]{11})/) ||
     s.match(/^([\w-]{11})$/);
   return m ? m[1] : null;
+}
+
+/** youtube-ids.json 的值 → 表單裡看得懂的網址 */
+export function urlFromVideoRef(ref) {
+  if (!ref) return '';
+  return ref.startsWith('vimeo:') ? `https://vimeo.com/${ref.slice(6)}` : `https://youtu.be/${ref}`;
 }

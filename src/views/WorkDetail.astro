@@ -25,10 +25,13 @@ const facts = [
   { label: t.detail.category, value: t.categories[data.category] },
   { label: t.detail.year, value: data.year },
   data.software.length > 0 && { label: t.detail.software, value: data.software.join(', ') },
-  data.role?.[lang] && { label: t.detail.role, value: data.role[lang] },
-  data.credits?.[lang] && { label: t.detail.credits, value: data.credits[lang] },
+  (data.role?.[lang] || data.role?.zh) && { label: t.detail.role, value: data.role?.[lang] || data.role!.zh },
+  (data.credits?.[lang] || data.credits?.zh) && { label: t.detail.credits, value: data.credits?.[lang] || data.credits!.zh },
 ].filter(Boolean) as { label: string; value: string }[];
-const info = data.description ? paragraphs(data.description[lang]) : [];
+// 英文欄位沒填時，先顯示中文，避免整塊消失
+const subtitle = data.subtitle?.[lang] || data.subtitle?.zh;
+const descText = data.description?.[lang] || data.description?.zh;
+const info = descText ? paragraphs(descText) : [];
 ---
 
 <Base
@@ -36,11 +39,11 @@ const info = data.description ? paragraphs(data.description[lang]) : [];
   path={`/works/${work.id}/`}
   active="works"
   title={data.title[lang]}
-  description={data.subtitle?.[lang]}
+  description={subtitle}
 >
   <article class="container page-top">
     <h1 class="display detail-title">{data.title[lang]}</h1>
-    {data.subtitle?.[lang] && <p class="detail-sub">{data.subtitle[lang]}</p>}
+    {subtitle && <p class="detail-sub">{subtitle}</p>}
     {
       data.tags.length > 0 && (
         <ul class="tag-list">

@@ -1,8 +1,11 @@
 ---
-title: {"zh":"196 Switch Scene","en":"196 Switch Scene"}
+title:
+  zh: Minus196產品概念動畫
+  en: Minus196產品概念動畫
 category: personal
 year: "2025"
-tags: ["196"]
+tags:
+  - Minus196
 cover: ../../assets/works/switch-scene-196/cover.webp
-order: 100
+order: 1
 ---

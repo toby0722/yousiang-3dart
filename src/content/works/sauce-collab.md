@@ -1,8 +1,12 @@
 ---
-title: {"zh":"索艾克 × 聯名沾醬","en":"Sauce Collab"}
+title:
+  zh: Auchentoshan活動回顧｜歐肯 x 詹記麻辣火鍋 x 索艾克
+  en: Auchentoshan活動回顧｜歐肯 x 詹記麻辣火鍋 x 索艾克
 category: commercial
 year: "2026"
-tags: ["索艾克"]
+tags:
+  - Auchentoshan
+  - 索艾克
 cover: ../../assets/works/sauce-collab/cover.webp
-order: 100
+order: 7
 ---

@@ -1,12 +1,25 @@
 ---
-title: { zh: Core, en: Core }
-subtitle: { zh: 畢業專題 3D 動畫, en: "Graduation film, 3D animation" }
+title:
+  zh: 動畫短片｜Core
+  en: Animated Short Film｜Core
+subtitle:
+  zh: 畢業專題 3D 動畫短片
+  en: Graduation film, 3D animation
 category: main
 year: "2024"
 featured: true
-software: [Blender, Eevee, Substance Painter, After Effects, Clip Studio]
-role: { zh: 分鏡、畫面編排、角色動態、2D 手繪特效、合成、技術測試, en: "Storyboard, shot design, character animation, 2D hand-drawn FX, compositing, technical tests" }
-credits: { zh: 畢業專題（2022.10 – 2024.05）, en: Graduation project (Oct 2022 – May 2024) }
+software:
+  - Blender
+  - Eevee
+  - Substance Painter
+  - After Effects
+  - Clip Studio
+role:
+  zh: 分鏡、畫面編排、角色動態、2D 手繪特效、合成、技術測試
+  en: Storyboard, shot design, character animation, 2D hand-drawn FX, compositing, technical tests
+credits:
+  zh: 畢業專題（2022.10 – 2024.05）
+  en: Graduation project (Oct 2022 – May 2024)
 description:
   zh: |-
     在專案中，我主要負責這部片的分鏡、畫面編排、角色動態、2D 手繪特效、風格技術測試。

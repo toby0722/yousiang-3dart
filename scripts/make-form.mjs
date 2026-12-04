@@ -6,7 +6,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
-import { CATEGORY_LABEL, COLS, SHOWREEL_LABEL } from './form-columns.mjs';
+import { CATEGORY_LABEL, COLS, SHOWREEL_LABEL, urlFromVideoRef } from './form-columns.mjs';
 import { showreels, works } from './works-manifest.mjs';
 
 const out = process.argv[2];
@@ -18,7 +18,7 @@ if (!out) {
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ids = JSON.parse(readFileSync(join(ROOT, 'src/data/youtube-ids.json'), 'utf8'));
 const winPath = (f) => (srcRoot ? `${srcRoot}\\${f.replace(/\//g, '\\')}` : f);
-const url = (id) => (id ? `https://youtu.be/${id}` : '');
+const url = urlFromVideoRef;
 
 function readMd(slug) {
   const p = join(ROOT, 'src/content/works', `${slug}.md`);
@@ -48,7 +48,7 @@ for (const w of works) {
     file: hasVariants
       ? `（${w.variants.length} 個版本，YouTube 網址請依序貼 ${w.variants.length} 行：${w.variants.map((v) => v.label).join(' / ')}）\n` +
         w.variants.map((v) => `${v.label}: ${winPath(v.file)}`).join('\n')
-      : winPath(w.file),
+      : w.file ? winPath(w.file) : '（沒有原始影片檔，只有線上連結）',
     titleZh: d.title?.zh ?? w.title.zh,
     titleEn: d.title?.en ?? w.title.en,
     tags: (d.tags ?? []).join(', '),

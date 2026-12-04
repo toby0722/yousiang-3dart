@@ -1,7 +1,9 @@
 ---
-title: {"zh":"LED 棚車車","en":"LED Stage Car"}
+title:
+  zh: Virtual Production|Station
+  en: Virtual Production|Station
 category: personal
 year: "2024"
 cover: ../../assets/works/led-stage/cover.webp
-order: 100
+order: 2
 ---

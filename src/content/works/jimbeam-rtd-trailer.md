@@ -1,8 +1,11 @@
 ---
-title: {"zh":"金賓 派偉俊 RTD 預告","en":"Jim Beam RTD Trailer"}
+title:
+  zh: JimBeam活動預告｜【JIM嗨開局 開罐就行】
+  en: JimBeam活動預告｜【JIM嗨開局 開罐就行】
 category: commercial
 year: "2026"
-tags: ["金賓","JimBeam"]
+tags:
+  - JimBeam
 cover: ../../assets/works/jimbeam-rtd-trailer/cover.webp
-order: 100
+order: 11
 ---

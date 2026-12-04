@@ -102,7 +102,7 @@ function writeMd(item) {
 const jobs = [
   ...works.map((w) => ({ ...w, kind: 'work' })),
   ...showreels.map((s) => ({ ...s, kind: 'showreel' })),
-].filter((j) => only.size === 0 || only.has(j.slug));
+].filter((j) => j.file && (only.size === 0 || only.has(j.slug))); // file 為 null = 只有線上連結的作品，跳過
 
 let done = 0;
 const failed = [];

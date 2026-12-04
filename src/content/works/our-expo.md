@@ -1,11 +1,21 @@
 ---
-title: { zh: Our Expo 我們的世博, en: Our Expo }
-subtitle: { zh: 活動形象動畫短片, en: Event identity animation short }
+title:
+  zh: 【OUR EXPO】 創造我們的世博
+  en: 【OUR EXPO】 創造我們的世博
+subtitle:
+  zh: 活動形象動畫短片
+  en: Event identity animation short
 category: commercial
 year: "2021"
-software: [Cinema 4D, After Effects]
-role: { zh: 風格設計、分鏡腳本、打光渲染、合成、後期剪輯, en: "Style design, storyboard, lighting & rendering, compositing, editing" }
-credits: { zh: 獨立承接商案（客戶：群眾自造）, en: Freelance commission (client - Crowd Built) }
+software:
+  - Cinema 4D
+  - After Effects
+role:
+  zh: 風格設計、分鏡腳本、打光渲染、合成、後期剪輯
+  en: Style design, storyboard, lighting & rendering, compositing, editing
+credits:
+  zh: 獨立承接商案（客戶：群眾自造）
+  en: Freelance commission (client - Crowd Built)
 description:
   zh: |-
     獨立承接專案，由建築設計公司「群眾自造」發起「創造我們的世博」專案，我負責為該專案製作活動形象動畫短片。
@@ -22,5 +32,5 @@ gallery:
   - ../../assets/works/our-expo/03.webp
   - ../../assets/works/our-expo/04.webp
   - ../../assets/works/our-expo/05.webp
-order: 100
+order: 1
 ---

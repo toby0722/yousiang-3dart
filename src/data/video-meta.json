@@ -11,12 +11,6 @@
     "dur": 129.8,
     "mb": 34.6
   },
-  "dream-history": {
-    "aspect": "1920 / 1080",
-    "ratio": 1.7778,
-    "dur": 60,
-    "mb": 17.3
-  },
   "halloween-cg-196": {
     "aspect": "1080 / 1920",
     "ratio": 0.5625,
@@ -65,12 +59,6 @@
     "dur": 17.1,
     "mb": 5.6
   },
-  "jb-ending-cut": {
-    "aspect": "1080 / 1920",
-    "ratio": 0.5625,
-    "dur": 7.5,
-    "mb": 2
-  },
   "sauce-collab": {
     "aspect": "1080 / 1920",
     "ratio": 0.5625,
@@ -112,18 +100,6 @@
     "ratio": 0.5625,
     "dur": 17,
     "mb": 3.4
-  },
-  "cup-translate": {
-    "aspect": "1080 / 1920",
-    "ratio": 0.5625,
-    "dur": 2.4,
-    "mb": 0.2
-  },
-  "customer-cg": {
-    "aspect": "1920 / 1080",
-    "ratio": 1.7778,
-    "dur": 2.1,
-    "mb": 1
   },
   "felifun-card": {
     "aspect": "1080 / 1920",
@@ -304,5 +280,11 @@
     "ratio": 1.7778,
     "dur": 212,
     "mb": 50.4
+  },
+  "showreel-2025-sponsor": {
+    "aspect": "1600 / 2844",
+    "ratio": 0.5626,
+    "dur": 94,
+    "mb": 0
   }
 }

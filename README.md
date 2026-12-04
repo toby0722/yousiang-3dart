@@ -53,6 +53,13 @@ public/videos/                ← 壓縮後的網頁版影片
   其他欄位寫入各作品 `.md` 的 frontmatter（正文不動）。
 - 多版本作品（例如 Polish CB Logo：Black / Normal / White）在 `.md` 用 `videos:` 列出版本，
   表單的網址欄依序貼多行即可。
+- 網址欄除了 YouTube，也可以貼 **Vimeo**（公開或允許嵌入的連結）。Vimeo 在 `youtube-ids.json` 記成 `vimeo:<數字>`。
+- 表單裡有**刪除線**的列＝要拿掉的作品；匯入會略過它，請告訴我，由我移除檔案。
+- 新作品如果沒有原始影片檔（只有線上連結），在 manifest 用 `file: null`，封面從影片平台取圖放到 `src/assets/works/<slug>/cover.webp`。
+
+**品牌分組與排序**：`npm run sort:works`（先加 `--dry` 可預覽）。
+標題開頭是品牌名（`JimBeam活動回顧｜…`）的作品，會自動把品牌 Tag 放在第一個，並在同一「分類＋年份」內排在一起；
+標題含「動畫」的排前面。新增品牌：在 `scripts/sort-works.mjs` 的 `BRANDS` 加一筆。新增或改標題後記得再跑一次。
 
 **Hashtag**：在作品的 `tags: [金賓, JimBeam]` 填品牌或系列名，同標籤的作品可在作品頁一鍵篩選。
 

@@ -1,8 +1,11 @@
 ---
-title: {"zh":"Outland Image","en":"Outland Image"}
-category: commercial
+title:
+  zh: Outland
+  en: Outland Image
+category: personal
 year: "2025"
-tags: ["Outland"]
+tags:
+  - Outland
 cover: ../../assets/works/outland-image/cover.webp
-order: 100
+order: 2
 ---

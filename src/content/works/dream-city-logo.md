@@ -1,8 +1,11 @@
 ---
-title: {"zh":"夢想之都 Logo 動態","en":"Dream City Logo Motion"}
+title:
+  zh: 夢想之都 Logo 動態
+  en: Dream City Logo Motion
 category: mg
 year: "2023"
-tags: ["夢想之都"]
+tags:
+  - 夢想之都
 cover: ../../assets/works/dream-city-logo/cover.webp
-order: 100
+order: 2
 ---

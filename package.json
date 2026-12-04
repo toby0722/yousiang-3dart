@@ -12,6 +12,7 @@
     "build:works": "node scripts/build-works.mjs",
     "make:form": "node scripts/make-form.mjs",
     "import:form": "node scripts/import-form.mjs",
+    "sort:works": "node scripts/sort-works.mjs",
     "astro": "astro"
   },
   "dependencies": {

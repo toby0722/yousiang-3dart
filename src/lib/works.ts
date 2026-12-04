@@ -8,8 +8,17 @@ import youtubeIds from '../data/youtube-ids.json';
  */
 export function getVideo(work: { id: string; data: { video?: { provider: 'local' | 'youtube' | 'vimeo'; id: string } } }) {
   if (work.data.video) return work.data.video;
-  const id = (youtubeIds as Record<string, string>)[work.id];
-  return id ? { provider: 'youtube' as const, id } : undefined;
+  return parseVideoRef(getYoutubeId(work.id));
+}
+
+/**
+ * youtube-ids.json 的值：純 11 碼 = YouTube；「vimeo:數字」= Vimeo。
+ * 空字串回傳 undefined。
+ */
+export function parseVideoRef(ref: string) {
+  if (!ref) return undefined;
+  if (ref.startsWith('vimeo:')) return { provider: 'vimeo' as const, id: ref.slice(6) };
+  return { provider: 'youtube' as const, id: ref };
 }
 
 /**
@@ -23,8 +32,8 @@ export function getVideos(work: {
 }) {
   if (work.data.videos.length > 0) {
     return work.data.videos.flatMap((v) => {
-      const id = getYoutubeId(v.key);
-      return id ? [{ provider: 'youtube' as const, id, label: v.label, key: v.key }] : [];
+      const ref = parseVideoRef(getYoutubeId(v.key));
+      return ref ? [{ ...ref, label: v.label, key: v.key }] : [];
     });
   }
   const single = getVideo(work);

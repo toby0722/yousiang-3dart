@@ -1,8 +1,11 @@
 ---
-title: {"zh":"金賓 RTD × 派偉俊 形象","en":"Jim Beam RTD × Image Film"}
+title:
+  zh: JimBeam活動回顧｜JIM嗨開局！靈感滿格！準備好了嗎？
+  en: JimBeam活動回顧｜JIM嗨開局！靈感滿格！準備好了嗎？
 category: commercial
 year: "2026"
-tags: ["金賓","JimBeam"]
+tags:
+  - JimBeam
 cover: ../../assets/works/jimbeam-rtd-image/cover.webp
-order: 100
+order: 12
 ---

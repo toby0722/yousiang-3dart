@@ -1,7 +1,11 @@
 ---
-title: {"zh":"Voxel Outro","en":"Voxel Outro"}
+title:
+  zh: 碩方科技|形象概念動畫
+  en: 碩方科技|形象概念動畫
 category: mg
 year: "2024"
 cover: ../../assets/works/voxel-outro/cover.webp
-order: 100
+order: 1
+tags:
+  - 碩方科技
 ---

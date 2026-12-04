@@ -1,8 +1,11 @@
 ---
-title: {"zh":"JimBeam CFM","en":"JimBeam CFM"}
+title:
+  zh: JimBeam活動預告動畫｜金賓HIGHBALL JIM 力 HIGH！
+  en: JimBeam活動預告動畫｜金賓HIGHBALL JIM 力 HIGH！
 category: commercial
 year: "2025"
-tags: ["金賓","JimBeam"]
+tags:
+  - JimBeam
 cover: ../../assets/works/jimbeam-cfm/cover.webp
-order: 100
+order: 5
 ---

@@ -1,6 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import type { Bi } from '../i18n/ui';
-import { getYoutubeId } from '../lib/works';
+import { getYoutubeId, parseVideoRef } from '../lib/works';
 import poster3d2025 from '../assets/showreel/showreel-3d-2025.webp';
 import poster2024 from '../assets/showreel/showreel-2024.webp';
 
@@ -9,12 +9,12 @@ import poster2024 from '../assets/showreel/showreel-2024.webp';
 export type Showreel = {
   slug: string;
   title: Bi;
-  /** YouTube 影片 ID，空字串 = 尚未上傳 */
-  id: string;
+  /** 影片來源與 ID，undefined = 尚未上傳 */
+  video?: { provider: 'youtube' | 'vimeo'; id: string };
   poster: ImageMetadata;
 };
 
 export const showreels: Showreel[] = [
-  { slug: 'showreel-3d-2025', title: { zh: '3D Showreel 2025', en: '3D Showreel 2025' }, poster: poster3d2025 },
+  { slug: 'showreel-3d-2025', title: { zh: 'Showreel 2025', en: 'Felifun_2025showreel_3Dreview' }, poster: poster3d2025 },
   { slug: 'showreel-2024', title: { zh: 'Showreel 2024', en: 'Showreel 2024' }, poster: poster2024 },
-].map((s) => ({ ...s, id: getYoutubeId(s.slug) }));
+].map((s) => ({ ...s, video: parseVideoRef(getYoutubeId(s.slug)) }));

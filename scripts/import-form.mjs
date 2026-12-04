@@ -37,7 +37,18 @@ if (missing.includes('代號（請勿修改）')) {
   console.error('找不到「代號」欄，請確認標題列沒有被修改。');
   process.exit(1);
 }
-const get = (row, key) => (colIndex[key] ? String(row.getCell(colIndex[key]).text ?? '').trim() : '');
+// 去掉前後空白與看不見的零寬字元（從網頁複製標題時常會夾帶）
+const clean = (s) => String(s ?? '').replace(/[​-‍﻿]/g, '').trim();
+const get = (row, key) => (colIndex[key] ? clean(row.getCell(colIndex[key]).text) : '');
+// 整列或標題格有刪除線 = 這件作品要拿掉（由我手動移除檔案，匯入時跳過）
+const isStruck = (row) => {
+  let hit = false;
+  row.eachCell({ includeEmpty: false }, (cell) => {
+    const rt = cell.value && cell.value.richText;
+    if (rt ? rt.some((r) => r.font?.strike) : cell.font?.strike) hit = true;
+  });
+  return hit;
+};
 
 const workBySlug = new Map(works.map((w) => [w.slug, w]));
 const showreelSlugs = new Set(showreels.map((s) => s.slug));
@@ -53,6 +64,8 @@ function setBi(doc, key, zh, en, { fallbackEn = false } = {}) {
   const cur = doc[key] ?? { zh: '', en: '' };
   const nextZh = zh || cur.zh || '';
   let nextEn = en || cur.en || '';
+  // 中文標題改了、英文沒填：英文先跟中文一樣，避免留下舊的英文標題
+  if (fallbackEn && zh && zh !== cur.zh && !en) nextEn = nextZh;
   if (!nextEn && fallbackEn) nextEn = nextZh;
   doc[key] = { zh: nextZh, en: nextEn };
 }
@@ -69,7 +82,14 @@ function setId(key, id, slug) {
 for (let n = 2; n <= ws.rowCount; n++) {
   const row = ws.getRow(n);
   const slug = get(row, 'slug');
-  if (!slug) continue;
+  if (!slug) {
+    if (get(row, 'titleZh')) warnings.push(`第 ${n} 列「${get(row, 'titleZh')}」沒有代號，已略過（新作品請告訴我）`);
+    continue;
+  }
+  if (isStruck(row)) {
+    console.log(`  刪除線：${slug}（已略過，不更新）`);
+    continue;
+  }
 
   // ── YouTube 網址 ──
   const rawUrls = get(row, 'youtube').split(/\r?\n/);

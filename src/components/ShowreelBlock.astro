@@ -12,16 +12,20 @@ const { lang } = Astro.props;
 const t = ui[lang];
 
 const items = showreels.map((r) => ({ ...r, meta: getVideoMeta(r.slug) }));
+// Vimeo 沒有固定的縮圖網址，所以用我們自己的封面當播放前的畫面
+const posters: Record<string, string> = {};
+for (const r of items) if (r.video?.provider === 'vimeo') posters[r.slug] = (await getImage({ src: r.poster, width: 1400 })).src;
 ---
 
 <div class="showreel-grid">
   {
     items.map((r) => (
       <div class="reveal">
-        {r.id ? (
+        {r.video ? (
           <VideoEmbed
-            provider="youtube"
-            id={r.id}
+            provider={r.video.provider}
+            id={r.video.id}
+            poster={posters[r.slug]}
             title={r.title[lang]}
             playLabel={t.showreel.play}
             aspect={r.meta.aspect}

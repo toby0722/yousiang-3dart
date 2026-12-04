@@ -19,7 +19,7 @@ const localSrc = `${base}videos/${id}`;
 const embed =
   provider === 'youtube'
     ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`
-    : `https://player.vimeo.com/video/${id}?autoplay=1`;
+    : `https://player.vimeo.com/video/${id}?autoplay=1&dnt=1`;
 const ytPoster = provider === 'youtube' ? `https://i.ytimg.com/vi/${id}/maxresdefault.jpg` : '';
 const ytFallback = provider === 'youtube' ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : '';
 const tall = ratio < 1.2;
@@ -36,8 +36,10 @@ const tall = ratio < 1.2;
       <video controls playsinline preload="metadata" poster={poster} src={localSrc} aria-label={title}></video>
     ) : (
       <button class="video-poster" type="button" aria-label={`${playLabel}: ${title}`}>
-        {ytPoster && (
+        {ytPoster ? (
           <img src={ytPoster} alt="" loading="lazy" onerror={`this.onerror=null;this.src='${ytFallback}'`} />
+        ) : (
+          poster && <img src={poster} alt="" loading="lazy" />
         )}
         <span class="play" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff">
