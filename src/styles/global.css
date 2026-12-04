@@ -694,6 +694,9 @@ button {
 /* ───────── Work detail ───────── */
 .detail-title {
   margin-bottom: 6px;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  line-height: 1.2;
+  text-transform: none;
 }
 .detail-sub {
   color: var(--muted);
@@ -1085,21 +1088,17 @@ button {
   overflow: hidden;
 }
 
-/* Instagram 內嵌：播放前用我們的封面；點開後是 IG 的直式卡片（置中、寬度受限） */
-.video.is-ig.is-open {
-  width: min(100%, 440px);
-  margin-inline: auto;
-  aspect-ratio: 9 / 17;
-  max-height: none;
-  background: #000;
+/* Instagram：點封面在新分頁開 Instagram（IG 不允許內嵌） */
+.ig-badge {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgba(15, 15, 15, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  font-size: 0.8rem;
 }
-.ig-link {
-  display: inline-block;
-  margin-top: 10px;
-  color: var(--muted);
-  font-size: 0.85rem;
-  border-bottom: 1px solid var(--line);
-}
-.ig-link:hover {
-  color: #fff;
+.video-poster {
+  display: block;
 }
