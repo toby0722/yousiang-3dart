@@ -2,8 +2,8 @@
 title:
   zh: Duby 聖誕曲
   en: Duby Christmas Song
-category: mg
+category: personal
 year: "2021"
 cover: ../../assets/works/duby-christmas/cover.webp
-order: 1
+order: 2
 ---

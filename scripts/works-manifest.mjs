@@ -2,7 +2,7 @@
 // 新增作品：在這裡加一筆，再執行 `npm run build:works -- "<原始資料夾>"`。
 // 已存在的 .md 不會被覆蓋，所以你在 .md 裡補的內文不會被洗掉。
 //
-// category: main 主要 / commercial 3D 商業 / personal 3D 個人 / mg MG 與剪輯
+// category: main 主要 / commercial 商業作品 / personal 個人作品
 // tags: 品牌或系列的 hashtag（不用加 #）
 // cover: false = 不產生封面（該作品已有手動挑選的封面圖）
 
@@ -55,18 +55,18 @@ export const works = [
 
   { slug: 'minecraft-survival-pv', file: '3D 個人作品/2021/Minecraft生存試煉PV.mp4', category: 'personal', year: '2021', title: t('Minecraft 生存試煉 PV', 'Minecraft Survival Trial PV'), tags: ['Minecraft'] },
 
-  // ── MG 和剪輯 ─────────────────────────
-  { slug: 'sunset-town', file: 'MG和剪輯相關/2025/夕陽小鎮_Final_0502.mp4', category: 'mg', year: '2025', title: t('夕陽小鎮', 'Sunset Town') },
-  { slug: 'moon-festival', file: 'MG和剪輯相關/2025/角瓶月見祭_Final_v.3(更換成糰子).mp4', category: 'mg', year: '2025', title: t('角瓶月見祭', 'Moon Viewing Festival') },
-  { slug: 'kickoff-waku', file: 'MG和剪輯相關/2025/0719_聯名餐點Kic-off_story_WAKU_Final.mp4', category: 'mg', year: '2025', title: t('聯名餐點 Kick-off Story WAKU'), tags: ['聯名餐點'] },
-  { slug: 'kickoff-cafe-well', file: 'MG和剪輯相關/2025/0719_聯名餐點Kic-off_story_咖啡井_Final.mp4', category: 'mg', year: '2025', title: t('聯名餐點 Kick-off Story 咖啡井', 'Collab Meal Kick-off Story, Coffee Well'), tags: ['聯名餐點'] },
+  // ── 原 MG 和剪輯（2025 → 商業作品，其餘 → 個人作品）──
+  { slug: 'sunset-town', file: 'MG和剪輯相關/2025/夕陽小鎮_Final_0502.mp4', category: 'commercial', year: '2025', title: t('夕陽小鎮', 'Sunset Town') },
+  { slug: 'moon-festival', file: 'MG和剪輯相關/2025/角瓶月見祭_Final_v.3(更換成糰子).mp4', category: 'commercial', year: '2025', title: t('角瓶月見祭', 'Moon Viewing Festival') },
+  { slug: 'kickoff-waku', file: 'MG和剪輯相關/2025/0719_聯名餐點Kic-off_story_WAKU_Final.mp4', category: 'commercial', year: '2025', title: t('聯名餐點 Kick-off Story WAKU'), tags: ['聯名餐點'] },
+  { slug: 'kickoff-cafe-well', file: 'MG和剪輯相關/2025/0719_聯名餐點Kic-off_story_咖啡井_Final.mp4', category: 'commercial', year: '2025', title: t('聯名餐點 Kick-off Story 咖啡井', 'Collab Meal Kick-off Story, Coffee Well'), tags: ['聯名餐點'] },
 
-  { slug: 'voxel-outro', file: 'MG和剪輯相關/2024/Voxel_Outro_Final_FHD.mp4', category: 'mg', year: '2024', title: t('Voxel Outro') },
-  { slug: 'dream-forest-logo', file: 'MG和剪輯相關/2024/夢森Logo_主視覺_Final_v.3.mp4', category: 'mg', year: '2024', title: t('夢森 Logo 主視覺', 'Dream Forest Logo Key Visual') },
+  { slug: 'voxel-outro', file: 'MG和剪輯相關/2024/Voxel_Outro_Final_FHD.mp4', category: 'personal', year: '2024', title: t('Voxel Outro') },
+  { slug: 'dream-forest-logo', file: 'MG和剪輯相關/2024/夢森Logo_主視覺_Final_v.3.mp4', category: 'personal', year: '2024', title: t('夢森 Logo 主視覺', 'Dream Forest Logo Key Visual') },
 
   // 同一個作品的多個版本：file = 擷取封面用的影片；variants = 每個版本的 YouTube 鍵與原始檔（依序）
   {
-    slug: 'polish-cb-logo', file: 'MG和剪輯相關/2023/Polish_CB_Logo_Normal_V.1.mov', category: 'mg', year: '2023',
+    slug: 'polish-cb-logo', file: 'MG和剪輯相關/2023/Polish_CB_Logo_Normal_V.1.mov', category: 'personal', year: '2023',
     title: t('Polish CB Logo'), tags: ['PolishCB'],
     variants: [
       { key: 'polish-cb-logo-black', label: 'Black', file: 'MG和剪輯相關/2023/Polish_CB_Logo_Black_V.1.mov' },
@@ -74,11 +74,11 @@ export const works = [
       { key: 'polish-cb-logo-white', label: 'White', file: 'MG和剪輯相關/2023/Polish_CB_Logo_White_V.2.mov' },
     ],
   },
-  { slug: 'dream-city-logo', file: 'MG和剪輯相關/2023/夢想之都Logo動態.mp4', category: 'mg', year: '2023', title: t('夢想之都 Logo 動態', 'Dream City Logo Motion'), tags: ['夢想之都'] },
+  { slug: 'dream-city-logo', file: 'MG和剪輯相關/2023/夢想之都Logo動態.mp4', category: 'personal', year: '2023', title: t('夢想之都 Logo 動態', 'Dream City Logo Motion'), tags: ['夢想之都'] },
 
-  { slug: 'new-clothes-pv', file: 'MG和剪輯相關/2022/新衣奘PV正式版_v.2.mp4', category: 'mg', year: '2022', title: t('新衣奘 PV 正式版', 'New Clothes PV') },
+  { slug: 'new-clothes-pv', file: 'MG和剪輯相關/2022/新衣奘PV正式版_v.2.mp4', category: 'personal', year: '2022', title: t('新衣奘 PV 正式版', 'New Clothes PV') },
 
-  { slug: 'duby-christmas', file: 'MG和剪輯相關/2021/Duby聖誕曲_v.2.mp4', category: 'mg', year: '2021', title: t('Duby 聖誕曲', 'Duby Christmas Song') },
+  { slug: 'duby-christmas', file: 'MG和剪輯相關/2021/Duby聖誕曲_v.2.mp4', category: 'personal', year: '2021', title: t('Duby 聖誕曲', 'Duby Christmas Song') },
 ];
 
 // Showreel：不產生作品頁，只輸出影片與封面（封面存到 src/assets/showreel/）

@@ -2,7 +2,7 @@
 title:
   zh: Polish CB Logo
   en: Polish CB Logo
-category: mg
+category: personal
 year: "2023"
 tags:
   - PolishCB

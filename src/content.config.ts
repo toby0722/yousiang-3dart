@@ -10,7 +10,7 @@ const works = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: bi,
-      category: z.enum(['main', 'commercial', 'personal', 'mg']),
+      category: z.enum(['main', 'commercial', 'personal']),
       year: z.string(),
       // 品牌或系列的 hashtag（不用加 #），同標籤的作品可在作品頁一鍵篩選
       tags: z.array(z.string()).default([]),

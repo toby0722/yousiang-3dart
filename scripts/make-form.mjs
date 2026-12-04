@@ -86,7 +86,7 @@ ws.eachRow((row, n) => {
   });
   const cat = row.getCell(1).value;
   if (cat !== SHOWREEL_LABEL) {
-    row.getCell(1).dataValidation = { type: 'list', allowBlank: false, formulae: ['"主要,商業作品,個人作品,MG剪輯"'] };
+    row.getCell(1).dataValidation = { type: 'list', allowBlank: false, formulae: ['"主要,商業作品,個人作品"'] };
     for (const k of ['featured', 'draft']) {
       const idx = COLS.findIndex((c) => c.key === k) + 1;
       row.getCell(idx).dataValidation = { type: 'list', allowBlank: true, formulae: ['"是,否"'] };
@@ -108,7 +108,7 @@ help.getColumn(1).width = 100;
   '',
   '【欄位說明】',
   '・灰色欄位（代號、原始影片）請勿修改，我靠「代號」對應作品。',
-  '・分類請用下拉選單選：主要 / 商業作品 / 個人作品 / MG剪輯。',
+  '・分類請用下拉選單選：主要 / 商業作品 / 個人作品。',
   '・年份：網站依年份由新到舊排列。',
   '・Hashtag：用逗號分隔，不用加 #，例如：金賓, JimBeam。同樣 Hashtag 的作品可在網站上一鍵篩選。',
   '・使用軟體：用逗號分隔，例如：Blender, After Effects。',

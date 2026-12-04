@@ -2,7 +2,7 @@
 title:
   zh: 夢想之都 Logo 動態
   en: Dream City Logo Motion
-category: mg
+category: personal
 year: "2023"
 tags:
   - 夢想之都

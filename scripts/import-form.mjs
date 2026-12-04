@@ -25,7 +25,6 @@ const labelToCategory = {
   // 舊版表單的分類名稱也接受
   '3D商業作品': 'commercial',
   '3D個人作品': 'personal',
-  'MG和剪輯': 'mg',
 };
 
 const wb = new ExcelJS.Workbook();

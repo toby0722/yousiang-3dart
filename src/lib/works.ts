@@ -44,8 +44,8 @@ export function getYoutubeId(slug: string) {
   return (youtubeIds as Record<string, string>)[slug] ?? '';
 }
 
-/** 分類的優先順序：主要 > 3D 商業 > 3D 個人 > MG 與剪輯 */
-export const CATEGORY_ORDER = ['main', 'commercial', 'personal', 'mg'] as const;
+/** 分類的優先順序：主要 > 商業作品 > 個人作品 */
+export const CATEGORY_ORDER = ['main', 'commercial', 'personal'] as const;
 export type Category = (typeof CATEGORY_ORDER)[number];
 
 export type Work = CollectionEntry<'works'>;
@@ -66,13 +66,12 @@ export async function getWorks() {
 
 /**
  * 各分類的「細分方式」，決定列表怎麼分區、第二排篩選按鈕放什麼：
- *   none = 不細分（主要作品）　brand = 品牌標籤（商業作品）　year = 年份（個人作品、MG 剪輯）
+ *   none = 不細分（主要作品）　brand = 品牌標籤（商業作品）　year = 年份（個人作品）
  */
 export const SUBDIVIDE: Record<Category, 'none' | 'brand' | 'year'> = {
   main: 'none',
   commercial: 'brand',
   personal: 'year',
-  mg: 'year',
 };
 
 /**

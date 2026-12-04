@@ -3,7 +3,6 @@ export const CATEGORY_LABEL = {
   main: '主要',
   commercial: '商業作品',
   personal: '個人作品',
-  mg: 'MG剪輯',
 };
 export const SHOWREEL_LABEL = 'Showreel';
 
