@@ -37,7 +37,7 @@ description:
     In the technical tests we used Eevee's node system to split the lit RGB channels into key, fill and rim light, so each object's tone and highlight area could be controlled independently. Combined with hand-painted textures, this became the toon-rendered, hand-drawn look of the film.
 
     For effects, we drew 2D FX in Clip Studio; some were imported into Blender as 3D materials and rendered in-scene, which removed the need for camera tracking in compositing. The rest were composited in After Effects.
-cover: ../../assets/works/core/01.webp
+cover: ../../assets/works/core/cover.webp
 compare:
   before: ../../assets/works/core/02.webp
   after: ../../assets/works/core/01.webp

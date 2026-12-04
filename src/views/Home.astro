@@ -1,14 +1,11 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import WorkCard from '../components/WorkCard.astro';
 import ShowreelBlock from '../components/ShowreelBlock.astro';
-import Timeline from '../components/Timeline.astro';
 import { ui, type Lang } from '../i18n/ui';
 import { localePath } from '../i18n/utils';
-import { site, about, career } from '../data/site';
+import { site } from '../data/site';
 import { getWorks } from '../lib/works';
-import portrait from '../assets/profile/portrait.webp';
 
 interface Props {
   lang: Lang;
@@ -68,43 +65,6 @@ const featured = (await getWorks()).filter((w) => w.data.featured).slice(0, 6);
     </div>
   </section>
 
-  <section class="section container" id="about" style="padding-top:0">
-    <div class="about">
-      <div>
-        <h2 class="h-section reveal">{t.home.about}</h2>
-        <dl class="facts">
-          <div class="fact reveal">
-            <dt>{t.about.what}</dt>
-            <dd>{about.what[lang]}</dd>
-          </div>
-          <div class="fact reveal">
-            <dt>{t.about.background}</dt>
-            <dd>{about.background[lang]}</dd>
-          </div>
-          <div class="fact reveal">
-            <dt>{t.about.approach}</dt>
-            <dd>{about.approach[lang]}</dd>
-          </div>
-          <div class="fact reveal">
-            <dt>{t.about.software}</dt>
-            <dd>
-              <ul class="tags">
-                {about.software.map((s) => <li>{s}</li>)}
-              </ul>
-            </dd>
-          </div>
-        </dl>
-      </div>
-      <div class="about-photo reveal">
-        <Image src={portrait} alt={site.fullName[lang]} widths={[360, 720, 1200]} sizes="(min-width: 821px) 30vw, 360px" />
-      </div>
-    </div>
-  </section>
-
-  <section class="section container" id="career" style="padding-top:0">
-    <h2 class="h-section reveal" style="margin-bottom:clamp(36px,5vw,64px)">{t.about.career}</h2>
-    <Timeline items={career} lang={lang} />
-  </section>
 </Base>
 
 <script>
