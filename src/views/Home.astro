@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import WorkCard from '../components/WorkCard.astro';
 import ShowreelBlock from '../components/ShowreelBlock.astro';
+import Timeline from '../components/Timeline.astro';
 import { ui, type Lang } from '../i18n/ui';
 import { localePath } from '../i18n/utils';
 import { site, about, career } from '../data/site';
@@ -15,7 +16,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = ui[lang];
 // 首頁背景輪播的片段（由 scripts/make-hero-clips.mjs 產生在 public/hero/）；要增減請同步改那支腳本的 CLIPS
-const HERO_CLIPS = 7;
+const HERO_CLIPS = 6;
 const heroBase = `${import.meta.env.BASE_URL}hero/`;
 const featured = (await getWorks()).filter((w) => w.data.featured).slice(0, 6);
 ---
@@ -92,21 +93,6 @@ const featured = (await getWorks()).filter((w) => w.data.featured).slice(0, 6);
               </ul>
             </dd>
           </div>
-          <div class="fact reveal">
-            <dt>{t.about.career}</dt>
-            <dd>
-              <ul class="career">
-                {
-                  career.map((c) => (
-                    <li>
-                      <time>{c.period}</time>
-                      <span>{c.text[lang]}</span>
-                    </li>
-                  ))
-                }
-              </ul>
-            </dd>
-          </div>
         </dl>
       </div>
       <div class="about-photo reveal">
@@ -114,10 +100,15 @@ const featured = (await getWorks()).filter((w) => w.data.featured).slice(0, 6);
       </div>
     </div>
   </section>
+
+  <section class="section container" id="career" style="padding-top:0">
+    <h2 class="h-section reveal" style="margin-bottom:clamp(36px,5vw,64px)">{t.about.career}</h2>
+    <Timeline items={career} lang={lang} />
+  </section>
 </Base>
 
 <script>
-  // 首頁背景：幾段作品片段依序淡入淡出播放（靜音、循環）。
+  // 首頁背景：幾段作品片段依序交叉淡入淡出播放（靜音、循環）。
   // 省流量／減少動態的訪客只看第一支的封面；下一支在前一支播放時才預先載入；離開畫面就暫停。
   const root = document.querySelector<HTMLElement>('[data-hero-videos]');
   const vids = root ? [...root.querySelectorAll<HTMLVideoElement>('video')] : [];
@@ -140,22 +131,33 @@ const featured = (await getWorks()).filter((w) => w.data.featured).slice(0, 6);
             setTimeout(done, 4000); // 網路太慢就別卡住，直接切換
           });
 
-    async function show(n: number) {
+    // 交叉淡入：目前這支還剩 LEAD 秒時，下一支就開始播並淡入，
+    // 淡出的那支同時還在播放，所以切換時畫面不會定格。LEAD 要略大於 CSS 的淡入淡出時間（1.2 秒）。
+    const LEAD = 1.4;
+    let switching = false;
+
+    async function crossfade() {
+      if (switching) return;
+      switching = true;
+      const old = vids[current];
+      const n = (current + 1) % vids.length;
       const v = vids[n];
       load(v);
       await ready(v);
       v.currentTime = 0;
-      if (visible) v.play().catch(() => {});
-      vids.forEach((x, k) => x.classList.toggle('is-active', k === n));
+      await v.play().catch(() => {});
+      old.classList.remove('is-active');
+      v.classList.add('is-active');
       current = n;
-      load(vids[(n + 1) % vids.length]); // 預先載入下一支
+      load(vids[(n + 1) % vids.length]); // 預先載入再下一支
+      switching = false;
     }
 
-    vids.forEach((v, k) =>
-      v.addEventListener('ended', () => {
-        if (k === current) show((k + 1) % vids.length);
-      }),
-    );
+    function tick() {
+      const v = vids[current];
+      if (visible && !v.paused && v.duration && v.duration - v.currentTime <= LEAD) crossfade();
+      requestAnimationFrame(tick);
+    }
 
     new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
@@ -166,5 +168,6 @@ const featured = (await getWorks()).filter((w) => w.data.featured).slice(0, 6);
 
     vids[0].play().catch(() => {});
     load(vids[1]);
+    requestAnimationFrame(tick);
   }
 </script>

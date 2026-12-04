@@ -22,7 +22,6 @@ const CLIPS = [
   { file: '主要/PTSD_Final.mp4', start: 21 }, // PTSD 城堡
   { file: '主要/Core_Final_4K_0418_v.2.mp4', start: 321 }, // Core 原野
   { file: 'Showreel/Showreel_2024.mp4', start: 15.7 }, // 紅色機器人走廊
-  { file: 'Showreel/Showreel_2024.mp4', start: 54.8, dur: 3.2 }, // 拉麵
   { file: '主要/Core_Final_4K_0418_v.2.mp4', start: 152 }, // Core 藍色機器人操作台
   { file: '主要/Core_Final_4K_0418_v.2.mp4', start: 304 }, // Core 橘色背景的機器人
   { file: '主要/Core_Final_4K_0418_v.2.mp4', start: 253 }, // Core 機器人與火焰

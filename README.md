@@ -72,7 +72,7 @@ compare:
 ```
 作品頁會在影片下方顯示可拖曳（也能用鍵盤左右鍵）的滑桿；目前用在 Core。
 
-**首頁背景影片**：`public/hero/hero-N.mp4`（每段約 4 秒、靜音、720p，共約 7 MB）。
+**首頁背景影片**：`public/hero/hero-N.mp4`（每段約 4 秒、靜音、720p，共約 6 MB）。
 要換片段：改 `scripts/make-hero-clips.mjs` 的 `CLIPS`（來源檔與起點秒數），
 執行 `node scripts/make-hero-clips.mjs "<作品影片及圖片資料夾>"`（需要 ffmpeg，可用 `FFMPEG` 指定），
 數量有增減時同步改 `src/views/Home.astro` 的 `HERO_CLIPS`。

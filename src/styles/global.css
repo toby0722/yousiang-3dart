@@ -582,21 +582,6 @@ button {
 .fact dd {
   max-width: 62ch;
 }
-.career li {
-  display: grid;
-  grid-template-columns: 150px 1fr;
-  gap: 4px 16px;
-  padding-block: 4px;
-}
-.career time {
-  color: var(--muted);
-  font-size: 0.92rem;
-}
-@media (max-width: 560px) {
-  .career li {
-    grid-template-columns: 1fr;
-  }
-}
 .tags {
   display: flex;
   flex-wrap: wrap;
