@@ -1,8 +1,8 @@
 ---
 // 本機影片（public/videos）：直接用 <video> 播放，點進頁面就能看。
-// YouTube / Vimeo：點擊才載入 iframe，頁面載入快，也不會一進頁面就向外部發送追蹤。
+// YouTube / Vimeo / Instagram：點擊才載入 iframe，頁面載入快，也不會一進頁面就向外部發送追蹤。
 interface Props {
-  provider: 'local' | 'youtube' | 'vimeo';
+  provider: 'local' | 'youtube' | 'vimeo' | 'instagram';
   id: string;
   title: string;
   playLabel: string;
@@ -19,14 +19,17 @@ const localSrc = `${base}videos/${id}`;
 const embed =
   provider === 'youtube'
     ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`
-    : `https://player.vimeo.com/video/${id}?autoplay=1&dnt=1`;
+    : provider === 'instagram'
+      ? `https://www.instagram.com/${id}/embed/`
+      : `https://player.vimeo.com/video/${id}?autoplay=1&dnt=1`;
+const igUrl = provider === 'instagram' ? `https://www.instagram.com/${id}/` : '';
 const ytPoster = provider === 'youtube' ? `https://i.ytimg.com/vi/${id}/maxresdefault.jpg` : '';
 const ytFallback = provider === 'youtube' ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : '';
 const tall = ratio < 1.2;
 ---
 
 <div
-  class:list={['video', { 'fit-height': tall }]}
+  class:list={['video', { 'fit-height': tall, 'is-ig': provider === 'instagram' }]}
   style={`--ar:${aspect};--ar-num:${ratio}`}
   data-embed={provider === 'local' ? undefined : embed}
   data-title={title}
@@ -50,6 +53,13 @@ const tall = ratio < 1.2;
     )
   }
 </div>
+{
+  igUrl && (
+    <a class="ig-link" href={igUrl} target="_blank" rel="noopener noreferrer">
+      Instagram ↗
+    </a>
+  )
+}
 
 <script>
   document.querySelectorAll<HTMLElement>('.video[data-embed]').forEach((box) => {
@@ -60,6 +70,7 @@ const tall = ratio < 1.2;
       iframe.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
       iframe.allowFullscreen = true;
       box.replaceChildren(iframe);
+      box.classList.add('is-open');
     });
   });
 </script>

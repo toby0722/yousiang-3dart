@@ -35,6 +35,9 @@ export const COLS = [
 export function youtubeIdFromUrl(u) {
   const s = (u ?? '').trim();
   if (!s) return '';
+  // Instagram：貼文／Reels／IGTV → "instagram:reel/代碼"（網址後面的追蹤參數會被丟掉）
+  const ig = s.match(/instagram\.com\/(?:[\w.]+\/)?(reel|reels|p|tv)\/([\w-]+)/);
+  if (ig) return `instagram:${ig[1] === 'reels' ? 'reel' : ig[1]}/${ig[2]}`;
   const vm = s.match(/vimeo\.com\/(?:video\/|channels\/[\w-]+\/|groups\/[\w-]+\/videos\/)?(\d+)/);
   if (vm) return `vimeo:${vm[1]}`;
   const m =
@@ -48,5 +51,6 @@ export function youtubeIdFromUrl(u) {
 /** youtube-ids.json 的值 → 表單裡看得懂的網址 */
 export function urlFromVideoRef(ref) {
   if (!ref) return '';
-  return ref.startsWith('vimeo:') ? `https://vimeo.com/${ref.slice(6)}` : `https://youtu.be/${ref}`;
+  if (ref.startsWith('instagram:')) return `https://www.instagram.com/${ref.slice(10)}/`;
+  return ref.startsWith('vimeo:') ?`https://vimeo.com/${ref.slice(6)}` : `https://youtu.be/${ref}`;
 }

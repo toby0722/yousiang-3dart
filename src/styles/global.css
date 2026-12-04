@@ -1084,3 +1084,22 @@ button {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+/* Instagram 內嵌：播放前用我們的封面；點開後是 IG 的直式卡片（置中、寬度受限） */
+.video.is-ig.is-open {
+  width: min(100%, 440px);
+  margin-inline: auto;
+  aspect-ratio: 9 / 17;
+  max-height: none;
+  background: #000;
+}
+.ig-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  border-bottom: 1px solid var(--line);
+}
+.ig-link:hover {
+  color: #fff;
+}

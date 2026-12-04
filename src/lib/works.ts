@@ -6,7 +6,7 @@ import youtubeIds from '../data/youtube-ids.json';
  * 作品的影片：優先用 .md 裡的 video 欄位，沒有就查 src/data/youtube-ids.json（YouTube 不公開連結的影片 ID）。
  * 都沒有就回傳 undefined（頁面只顯示封面圖）。
  */
-export function getVideo(work: { id: string; data: { video?: { provider: 'local' | 'youtube' | 'vimeo'; id: string } } }) {
+export function getVideo(work: { id: string; data: { video?: { provider: 'local' | 'youtube' | 'vimeo' | 'instagram'; id: string } } }) {
   if (work.data.video) return work.data.video;
   return parseVideoRef(getYoutubeId(work.id));
 }
@@ -17,6 +17,8 @@ export function getVideo(work: { id: string; data: { video?: { provider: 'local'
  */
 export function parseVideoRef(ref: string) {
   if (!ref) return undefined;
+  // instagram:reel/代碼（或 p/代碼）
+  if (ref.startsWith('instagram:')) return { provider: 'instagram' as const, id: ref.slice(10) };
   if (ref.startsWith('vimeo:')) return { provider: 'vimeo' as const, id: ref.slice(6) };
   return { provider: 'youtube' as const, id: ref };
 }
@@ -28,7 +30,7 @@ export function parseVideoRef(ref: string) {
  */
 export function getVideos(work: {
   id: string;
-  data: { video?: { provider: 'local' | 'youtube' | 'vimeo'; id: string }; videos: { key: string; label: string }[] };
+  data: { video?: { provider: 'local' | 'youtube' | 'vimeo' | 'instagram'; id: string }; videos: { key: string; label: string }[] };
 }) {
   if (work.data.videos.length > 0) {
     return work.data.videos.flatMap((v) => {
