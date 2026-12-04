@@ -465,7 +465,12 @@ button {
 .grid {
   display: grid;
   gap: 20px;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
+}
+@media (max-width: 1200px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 @media (max-width: 960px) {
   .grid {
@@ -956,8 +961,9 @@ button {
 .hero-inner > :nth-child(3) { animation-delay: 0.6s; }
 .scroll-cue > * { animation-delay: 1s; }
 /* 作品卡：同一列依序出現，圖片由略大縮回 */
-.js .grid > .card.reveal:nth-child(3n + 2) { transition-delay: 0.12s; }
-.js .grid > .card.reveal:nth-child(3n + 3) { transition-delay: 0.24s; }
+.js .grid > .card.reveal:nth-child(4n + 2) { transition-delay: 0.1s; }
+.js .grid > .card.reveal:nth-child(4n + 3) { transition-delay: 0.2s; }
+.js .grid > .card.reveal:nth-child(4n + 4) { transition-delay: 0.3s; }
 .js .after-hero .card-media img {
   scale: 1.12;
   transition: scale 1.6s var(--ease), transform 0.7s var(--ease);
