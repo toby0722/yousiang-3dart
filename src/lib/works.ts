@@ -12,6 +12,25 @@ export function getVideo(work: { id: string; data: { video?: { provider: 'local'
   return id ? { provider: 'youtube' as const, id } : undefined;
 }
 
+/**
+ * 作品的所有影片（已填 YouTube 網址的才會出現）。
+ * 多影片作品（.md 的 videos 欄位）每支一個 { key, label }；單影片作品只有一筆，label 為空字串。
+ * key 用來查影片比例（video-meta.json）。
+ */
+export function getVideos(work: {
+  id: string;
+  data: { video?: { provider: 'local' | 'youtube' | 'vimeo'; id: string }; videos: { key: string; label: string }[] };
+}) {
+  if (work.data.videos.length > 0) {
+    return work.data.videos.flatMap((v) => {
+      const id = getYoutubeId(v.key);
+      return id ? [{ provider: 'youtube' as const, id, label: v.label, key: v.key }] : [];
+    });
+  }
+  const single = getVideo(work);
+  return single ? [{ ...single, label: '', key: work.id }] : [];
+}
+
 export function getYoutubeId(slug: string) {
   return (youtubeIds as Record<string, string>)[slug] ?? '';
 }

@@ -6,7 +6,7 @@ import VideoEmbed from '../components/VideoEmbed.astro';
 import WorkCard from '../components/WorkCard.astro';
 import { ui, type Lang } from '../i18n/ui';
 import { localePath, paragraphs } from '../i18n/utils';
-import { getVideo, getVideoMeta, getWorks, nextWorks } from '../lib/works';
+import { getVideoMeta, getVideos, getWorks, nextWorks } from '../lib/works';
 
 interface Props {
   work: CollectionEntry<'works'>;
@@ -16,8 +16,8 @@ const { work, lang } = Astro.props;
 const { data } = work;
 const t = ui[lang];
 const next = nextWorks(await getWorks(), work.id, 3);
-const video = getVideo(work);
-const meta = getVideoMeta(work.id);
+const videos = getVideos(work);
+const meta = getVideoMeta(data.videos[0]?.key ?? work.id); // 沒有影片時，封面比例沿用影片比例
 const poster = data.cover ? (await getImage({ src: data.cover, width: 1600 })).src : undefined;
 
 // 以下欄位都是選填；沒填就不顯示該列
@@ -25,8 +25,8 @@ const facts = [
   { label: t.detail.category, value: t.categories[data.category] },
   { label: t.detail.year, value: data.year },
   data.software.length > 0 && { label: t.detail.software, value: data.software.join(', ') },
-  data.role && { label: t.detail.role, value: data.role[lang] },
-  data.credits && { label: t.detail.credits, value: data.credits[lang] },
+  data.role?.[lang] && { label: t.detail.role, value: data.role[lang] },
+  data.credits?.[lang] && { label: t.detail.credits, value: data.credits[lang] },
 ].filter(Boolean) as { label: string; value: string }[];
 const info = data.description ? paragraphs(data.description[lang]) : [];
 ---
@@ -40,7 +40,7 @@ const info = data.description ? paragraphs(data.description[lang]) : [];
 >
   <article class="container page-top">
     <h1 class="display detail-title">{data.title[lang]}</h1>
-    {data.subtitle && <p class="detail-sub">{data.subtitle[lang]}</p>}
+    {data.subtitle?.[lang] && <p class="detail-sub">{data.subtitle[lang]}</p>}
     {
       data.tags.length > 0 && (
         <ul class="tag-list">
@@ -55,16 +55,26 @@ const info = data.description ? paragraphs(data.description[lang]) : [];
 
     <div class="hero-media">
       {
-        video ? (
-          <VideoEmbed
-            provider={video.provider}
-            id={video.id}
-            title={data.title[lang]}
-            playLabel={t.detail.watch}
-            poster={poster}
-            aspect={meta.aspect}
-            ratio={meta.ratio}
-          />
+        videos.length > 0 ? (
+          <div class="video-stack">
+            {videos.map((v) => {
+              const vm = getVideoMeta(v.key);
+              return (
+                <figure>
+                  <VideoEmbed
+                    provider={v.provider}
+                    id={v.id}
+                    title={v.label ? `${data.title[lang]} (${v.label})` : data.title[lang]}
+                    playLabel={t.detail.watch}
+                    poster={poster}
+                    aspect={vm.aspect}
+                    ratio={vm.ratio}
+                  />
+                  {v.label && <figcaption class="eyebrow video-caption">{v.label}</figcaption>}
+                </figure>
+              );
+            })}
+          </div>
         ) : (
           data.cover && (
             <div class:list={['hero-cover', { 'fit-height': meta.ratio < 1.2 }]} style={`--ar-num:${meta.ratio}`}>

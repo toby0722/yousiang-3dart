@@ -10,13 +10,16 @@
     "build": "astro build",
     "preview": "astro preview",
     "build:works": "node scripts/build-works.mjs",
-    "apply:youtube": "node scripts/apply-youtube.mjs",
+    "make:form": "node scripts/make-form.mjs",
+    "import:form": "node scripts/import-form.mjs",
     "astro": "astro"
   },
   "dependencies": {
     "astro": "^7.4.14"
   },
   "devDependencies": {
-    "sharp": "^0.35.6"
+    "exceljs": "^4.4.0",
+    "sharp": "^0.35.6",
+    "yaml": "^2.9.1"
   }
 }

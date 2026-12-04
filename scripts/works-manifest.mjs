@@ -66,9 +66,16 @@ export const works = [
   { slug: 'voxel-outro', file: 'MG和剪輯相關/2024/Voxel_Outro_Final_FHD.mp4', category: 'mg', year: '2024', title: t('Voxel Outro') },
   { slug: 'dream-forest-logo', file: 'MG和剪輯相關/2024/夢森Logo_主視覺_Final_v.3.mp4', category: 'mg', year: '2024', title: t('夢森 Logo 主視覺', 'Dream Forest Logo Key Visual') },
 
-  { slug: 'polish-cb-logo-black', file: 'MG和剪輯相關/2023/Polish_CB_Logo_Black_V.1.mov', category: 'mg', year: '2023', title: t('Polish CB Logo（Black）'), tags: ['PolishCB'] },
-  { slug: 'polish-cb-logo-normal', file: 'MG和剪輯相關/2023/Polish_CB_Logo_Normal_V.1.mov', category: 'mg', year: '2023', title: t('Polish CB Logo（Normal）'), tags: ['PolishCB'] },
-  { slug: 'polish-cb-logo-white', file: 'MG和剪輯相關/2023/Polish_CB_Logo_White_V.2.mov', category: 'mg', year: '2023', title: t('Polish CB Logo（White）'), tags: ['PolishCB'] },
+  // 同一個作品的多個版本：file = 擷取封面用的影片；variants = 每個版本的 YouTube 鍵與原始檔（依序）
+  {
+    slug: 'polish-cb-logo', file: 'MG和剪輯相關/2023/Polish_CB_Logo_Normal_V.1.mov', category: 'mg', year: '2023',
+    title: t('Polish CB Logo'), tags: ['PolishCB'],
+    variants: [
+      { key: 'polish-cb-logo-black', label: 'Black', file: 'MG和剪輯相關/2023/Polish_CB_Logo_Black_V.1.mov' },
+      { key: 'polish-cb-logo-normal', label: 'Normal', file: 'MG和剪輯相關/2023/Polish_CB_Logo_Normal_V.1.mov' },
+      { key: 'polish-cb-logo-white', label: 'White', file: 'MG和剪輯相關/2023/Polish_CB_Logo_White_V.2.mov' },
+    ],
+  },
   { slug: 'dream-city-logo', file: 'MG和剪輯相關/2023/夢想之都Logo動態.mp4', category: 'mg', year: '2023', title: t('夢想之都 Logo 動態', 'Dream City Logo Motion'), tags: ['夢想之都'] },
 
   { slug: 'new-clothes-pv', file: 'MG和剪輯相關/2022/新衣奘PV正式版_v.2.mp4', category: 'mg', year: '2022', title: t('新衣奘 PV 正式版', 'New Clothes PV') },

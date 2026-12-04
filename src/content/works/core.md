@@ -1,6 +1,6 @@
 ---
 title: { zh: Core, en: Core }
-subtitle: { zh: 畢業專題 3D 動畫, en: Graduation film, 3D animation }
+subtitle: { zh: 畢業專題 3D 動畫, en: "Graduation film, 3D animation" }
 category: main
 year: "2024"
 featured: true

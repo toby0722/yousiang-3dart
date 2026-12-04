@@ -42,15 +42,21 @@ public/videos/                ← 壓縮後的網頁版影片
 2. 執行 `npm run build:works -- "<原始資料夾路徑>"`（需要 ffmpeg，可用環境變數 `FFMPEG` 指定路徑）。
    它會量測影片比例、**直接從原檔擷取封面**到 `src/assets/works/<slug>/`、並建立 `src/content/works/<slug>.md`。
    **已存在的 .md 與封面不會被覆蓋**，所以你補的內文不會被洗掉（要重擷取封面加 `--force`）。
-3. 把影片上傳到 YouTube（隱私設定選「不公開」，並允許嵌入），把網址填進 `YouTube上傳清單.csv`，
-   再執行 `npm run apply:youtube -- "<清單.csv>"`，網址會寫進 `src/data/youtube-ids.json`。
+3. 之後的資料（YouTube 網址、名稱、Hashtag、說明…）都用**一份 Excel 表單**處理，見下方「作品表單」。
    還沒填網址的作品，頁面會先只顯示封面。
-4. 打開 `src/content/works/<slug>.md` 補上內文：`subtitle`、`software`、`role`、`credits`、`description`（都可以先空著）。
-5. 暫時隱藏作品：`draft: true`；放到首頁：`featured: true`（目前只有「主要」作品在首頁）。
+4. 暫時隱藏作品：`draft: true`；放到首頁：`featured: true`（目前只有「主要」作品在首頁）。
+
+**作品表單**（一份 `網站作品表單.xlsx`，所有作品一列）：
+- 產生：`npm run make:form -- "<輸出.xlsx>" "<原始影片資料夾>"`（會把網站目前的內容預先填入，可重複產生）。
+- 填寫：影片上傳 YouTube（不公開、允許嵌入）後，把網址貼進「YouTube 網址 ★」欄；其餘欄位選填，**空白＝不變更**。
+- 匯入：`npm run import:form -- "<表單.xlsx>"`（先加 `--dry` 可試跑）。YouTube ID 寫入 `src/data/youtube-ids.json`，
+  其他欄位寫入各作品 `.md` 的 frontmatter（正文不動）。
+- 多版本作品（例如 Polish CB Logo：Black / Normal / White）在 `.md` 用 `videos:` 列出版本，
+  表單的網址欄依序貼多行即可。
 
 **Hashtag**：在作品的 `tags: [金賓, JimBeam]` 填品牌或系列名，同標籤的作品可在作品頁一鍵篩選。
 
-**Showreel**：影片 ID 同樣填在 `src/data/youtube-ids.json`（鍵是 `showreel-3d-2025`、`showreel-2024`）。
+**Showreel**：表單最上面兩列填網址，或直接填在 `src/data/youtube-ids.json`（鍵是 `showreel-3d-2025`、`showreel-2024`）。
 
 **自己託管影片（選用）**：`npm run build:works -- "<資料夾>" --encode` 會壓縮網頁版影片到 `public/videos/`，
 再在 `.md` 加 `video: { provider: local, id: <slug>.mp4 }`。但這會降畫質，且 GitHub Pages 單檔上限 100MB、整站建議 1GB，

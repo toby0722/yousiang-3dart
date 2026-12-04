@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { ui, type Lang } from '../i18n/ui';
 import { localePath } from '../i18n/utils';
-import { getVideo } from '../lib/works';
+import { getVideos } from '../lib/works';
 
 interface Props {
   work: CollectionEntry<'works'>;
@@ -13,7 +13,7 @@ const { work, lang } = Astro.props;
 const { data } = work;
 const t = ui[lang];
 const href = localePath(lang, `/works/${work.id}/`);
-const video = getVideo(work);
+const video = getVideos(work)[0];
 const ytThumb = video?.provider === 'youtube' ? `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg` : '';
 ---
 

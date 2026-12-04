@@ -89,6 +89,9 @@ function writeMd(item) {
   if (existsSync(file)) return;
   const lines = ['---', `title: ${yaml(item.title)}`, `category: ${item.category}`, `year: ${yaml(item.year)}`];
   if (item.tags?.length) lines.push(`tags: ${yaml(item.tags)}`);
+  if (item.variants?.length) {
+    lines.push('videos:', ...item.variants.map((v) => `  - ${yaml({ key: v.key, label: v.label })}`));
+  }
   if (item.cover !== false) lines.push(`cover: ../../assets/works/${item.slug}/cover.webp`);
   lines.push(`order: ${item.order ?? 100}`);
   if (item.category === 'main') lines.push('featured: true');
@@ -117,6 +120,11 @@ async function worker() {
         ratio: +(info.w / info.h).toFixed(4),
         dur: +info.dur.toFixed(1),
       };
+      // 多版本作品：每個版本也記錄影片比例（key = 版本鍵）
+      for (const v of item.variants ?? []) {
+        const vi = probe(join(SRC, v.file));
+        meta[v.key] = { aspect: `${vi.w} / ${vi.h}`, ratio: +(vi.w / vi.h).toFixed(4), dur: +vi.dur.toFixed(1) };
+      }
       if (ENCODE) await encode(item, src, info);
       if (item.kind === 'showreel') {
         await poster({ ...item, coverName: `${item.slug}.webp` }, src, info.dur, join(ROOT, 'src/assets/showreel'));

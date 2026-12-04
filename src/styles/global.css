@@ -747,6 +747,13 @@ button {
 .video-caption {
   margin-top: 10px;
 }
+.video-stack {
+  display: grid;
+  gap: clamp(20px, 3vw, 36px);
+}
+.video-stack figure {
+  margin: 0;
+}
 .video.is-soon img {
   position: absolute;
   inset: 0;
