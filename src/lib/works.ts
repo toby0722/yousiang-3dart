@@ -65,23 +65,36 @@ export async function getWorks() {
 }
 
 /**
- * 依「分類 → 品牌標籤」分組，給作品列表頁用。
- * 標籤 = 作品 tags 的第一個（品牌 Tag）；沒有標籤的歸在最後的「其他」（tag 為空字串）。
- * 標籤群組依「最新一件作品的年份」由新到舊排列；群組內沿用 getWorks 的排序（年份新到舊 → order）。
+ * 各分類的「細分方式」，決定列表怎麼分區、第二排篩選按鈕放什麼：
+ *   none = 不細分（主要作品）　brand = 品牌標籤（商業作品）　year = 年份（個人作品、MG 剪輯）
+ */
+export const SUBDIVIDE: Record<Category, 'none' | 'brand' | 'year'> = {
+  main: 'none',
+  commercial: 'brand',
+  personal: 'year',
+  mg: 'year',
+};
+
+/**
+ * 依「分類 → 細分」分組，給作品列表頁用。每個分區 key 為空字串 = 不顯示標題。
+ *   brand：品牌標籤 = tags 的第一個，沒有的歸在最後的「其他」（key 為 '__none'）；分區依最新年份由新到舊。
+ *   year ：年份由新到舊。
+ * 分區內沿用 getWorks 的排序（年份新到舊 → order）。
  */
 export async function getWorksGrouped() {
   const works = await getWorks();
   return CATEGORY_ORDER.map((category) => {
     const inCat = works.filter((w) => w.data.category === category);
+    const mode = SUBDIVIDE[category];
     const map = new Map<string, Work[]>();
     for (const w of inCat) {
-      const tag = w.data.tags[0] ?? '';
-      map.set(tag, [...(map.get(tag) ?? []), w]);
+      const key = mode === 'none' ? '' : mode === 'year' ? w.data.year : (w.data.tags[0] ?? '__none');
+      map.set(key, [...(map.get(key) ?? []), w]);
     }
-    const tagGroups = [...map.entries()]
-      .map(([tag, list]) => ({ tag, works: list, newest: Math.max(...list.map((w) => parseInt(w.data.year) || 0)) }))
-      .sort((a, b) => Number(a.tag === '') - Number(b.tag === '') || b.newest - a.newest);
-    return { category, tagGroups, count: inCat.length };
+    const sections = [...map.entries()]
+      .map(([key, list]) => ({ key, works: list, newest: Math.max(...list.map((w) => parseInt(w.data.year) || 0)) }))
+      .sort((a, b) => Number(a.key === '__none') - Number(b.key === '__none') || b.newest - a.newest);
+    return { category, mode, sections, count: inCat.length };
   }).filter((g) => g.count > 0);
 }
 

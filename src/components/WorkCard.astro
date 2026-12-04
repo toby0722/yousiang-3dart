@@ -22,6 +22,8 @@ const ytThumb = video?.provider === 'youtube' ? `https://i.ytimg.com/vi/${video.
   href={href}
   data-category={data.category}
   data-tags={data.tags.map((x) => x.toLowerCase()).join('|')}
+  data-brand={(data.tags[0] ?? '').toLowerCase()}
+  data-year={data.year}
 >
   <div class="card-media">
     {
