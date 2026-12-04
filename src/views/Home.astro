@@ -72,7 +72,6 @@ const featured = (await getWorks()).filter((w) => w.data.featured).slice(0, 6);
   <section class="section container" id="about" style="padding-top:0">
     <div class="section-head">
       <h2 class="h-section reveal">{t.home.about}</h2>
-      <a class="text-link reveal" href={localePath(lang, '/about/')}>{t.home.aboutMore}</a>
     </div>
     <div class="about-layout">
       <figure class="about-portrait reveal">

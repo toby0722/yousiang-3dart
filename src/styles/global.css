@@ -590,6 +590,7 @@ button {
   }
 }
 .about-portrait {
+  margin: 0;
   max-width: 380px;
 }
 @media (max-width: 900px) {
